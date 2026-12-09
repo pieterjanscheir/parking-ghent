@@ -30,13 +30,13 @@ const COLOR_BY_ID: Record<string, ZoneColor> = {
 
 type Ring = [number, number][];
 // One polygon: an outer ring followed by any holes. Coordinates are [lng, lat].
-type Polygon = Ring[];
+export type Polygon = Ring[];
 
 export type StreetZone = { color: ZoneColor; url: string; polygons: Polygon[] };
 
 const PositionSchema = z.tuple([z.number(), z.number()]).rest(z.number());
 const RingSchema = z.array(PositionSchema).min(4);
-const GeometrySchema = z.discriminatedUnion("type", [
+export const GeometrySchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("Polygon"), coordinates: z.array(RingSchema).min(1) }),
   z.object({
     type: z.literal("MultiPolygon"),
@@ -107,7 +107,7 @@ function inRing(lng: number, lat: number, ring: Ring): boolean {
   return inside;
 }
 
-function inPolygon(point: LatLng, polygon: Polygon): boolean {
+export function inPolygon(point: LatLng, polygon: Polygon): boolean {
   const [outer, ...holes] = polygon;
   return (
     inRing(point.lng, point.lat, outer) &&

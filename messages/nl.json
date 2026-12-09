@@ -367,7 +367,8 @@
       "blue": "blauwe zone (parkeerschijf)"
     },
     "none": "buiten de parkeerzones van de stad",
-    "rates": "Tarieven en maximale parkeertijd"
+    "rates": "Tarieven en maximale parkeertijd",
+    "carFree": "{place} ligt in het autovrije gebied: je kunt er niet met de auto komen. Parkeer in een garage en wandel het laatste stuk."
   },
   "lez": {
     "inside": "Deze garage ligt in de lage-emissiezone van Gent. Controleer vóór je binnenrijdt of je voertuig toegelaten is. Een voertuig met een buitenlandse nummerplaat moet meestal eerst geregistreerd worden.",

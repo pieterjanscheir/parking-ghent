@@ -367,7 +367,8 @@
       "blue": "blue zone (parking disc)"
     },
     "none": "outside the city's street-parking zones",
-    "rates": "Rates and time limits"
+    "rates": "Rates and time limits",
+    "carFree": "{place} is in the car-free area: you can't drive there. Park in a garage and walk the last bit."
   },
   "lez": {
     "inside": "This garage is inside Ghent's low-emission zone. Check before you drive in whether your vehicle is allowed. A vehicle with a foreign number plate usually has to be registered first.",

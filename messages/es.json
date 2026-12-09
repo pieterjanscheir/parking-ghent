@@ -367,7 +367,8 @@
       "blue": "zona azul (disco de estacionamiento)"
     },
     "none": "fuera de las zonas de aparcamiento de la ciudad",
-    "rates": "Tarifas y tiempo máximo"
+    "rates": "Tarifas y tiempo máximo",
+    "carFree": "{place} está en la zona sin coches: no se puede llegar en coche. Aparca en un parking y camina el último tramo."
   },
   "lez": {
     "inside": "Este aparcamiento está dentro de la zona de bajas emisiones de Gante. Comprueba antes de entrar si tu vehículo está permitido. Un vehículo con matrícula extranjera normalmente debe registrarse antes.",
