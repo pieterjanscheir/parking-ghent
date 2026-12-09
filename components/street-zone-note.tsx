@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { Ban, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { formatLatLng, type LatLng } from "@/lib/geo";
 import { STREET_RATES_URL, ZONE_COLORS, type ZoneColor } from "@/lib/street-zones";
@@ -15,22 +15,30 @@ const DOT: Record<ZoneColor, string> = {
   blue: "bg-sky-400",
 };
 
-type Answer = { key: string; color: ZoneColor | null; url: string };
+type Answer = { key: string; color: ZoneColor | null; url: string; carFree: boolean };
 
 function readAnswer(key: string, json: unknown): Answer {
-  const zone = (json as { zone?: { color?: unknown; url?: unknown } | null } | null)?.zone;
+  const body = json as {
+    zone?: { color?: unknown; url?: unknown } | null;
+    carFree?: unknown;
+  } | null;
+  const zone = body?.zone;
   const color = ZONE_COLORS.find((c) => c === zone?.color) ?? null;
   const url =
     typeof zone?.url === "string" && zone.url.startsWith("https://stad.gent/")
       ? zone.url
       : STREET_RATES_URL;
-  return { key, color, url };
+  return { key, color, url, carFree: body?.carFree === true };
 }
 
 // "Street parking at Gravensteen: red zone (paid)" — which of the city's
 // street-parking zones the destination is in, with a link to the city's
 // rates. Shows nothing until the answer is in, and nothing if it can't be
 // fetched: it is a footnote, not worth an error message.
+//
+// When the destination is in the car-free area, a warning goes above it:
+// the visitor can't drive there and has to park and walk. Not for a spot
+// with a `label` (where they parked): they are already there.
 //
 // `label` replaces the "Street parking at …:" lead-in, for a spot that has
 // no name (where the visitor parked).
@@ -62,7 +70,7 @@ export function StreetZoneNote({
 
   // An answer for an earlier destination doesn't apply to this one.
   if (!answer || answer.key !== key) return null;
-  return (
+  const note = (
     <p
       className={cn(
         "text-muted-foreground",
@@ -91,5 +99,15 @@ export function StreetZoneNote({
         </>
       ) : null}
     </p>
+  );
+  if (!answer.carFree || label) return note;
+  return (
+    <>
+      <p className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-xs text-foreground">
+        <Ban className="mt-0.5 size-3.5 shrink-0 text-amber-500" aria-hidden />
+        <span>{t("carFree", { place })}</span>
+      </p>
+      {note}
+    </>
   );
 }

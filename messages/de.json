@@ -367,7 +367,8 @@
       "blue": "blaue Zone (Parkscheibe)"
     },
     "none": "außerhalb der Parkzonen der Stadt",
-    "rates": "Tarife und Höchstparkdauer"
+    "rates": "Tarife und Höchstparkdauer",
+    "carFree": "{place} liegt im autofreien Bereich: Mit dem Auto kommen Sie nicht hin. Parken Sie in einem Parkhaus und gehen Sie das letzte Stück zu Fuß."
   },
   "lez": {
     "inside": "Dieses Parkhaus liegt in der Umweltzone (LEZ) von Gent. Prüfen Sie vor der Einfahrt, ob Ihr Fahrzeug zugelassen ist. Ein Fahrzeug mit ausländischem Kennzeichen muss in der Regel vorher registriert werden.",
