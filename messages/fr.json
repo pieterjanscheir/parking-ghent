@@ -292,6 +292,8 @@
     },
     "none": "Aucun parking avec comptage en direct n’a assez de places pour le moment. Consultez la liste ci-dessous ou choisissez un Park & Ride.",
     "parkAndRide": "Vous préférez ne pas entrer en voiture dans le centre ? Park & Ride le plus proche :",
+    "runnerUp": "Plan B s’il est complet :",
+    "noLiveCount": "pas de comptage en direct",
     "details": "Détails",
     "walkRoute": "Itinéraire à pied depuis ce parking",
     "walkRouteLabel": "Itinéraire à pied de {garage} à {place}"

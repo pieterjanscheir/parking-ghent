@@ -20,6 +20,9 @@ export type Suggestion = {
     reason: PassReason;
     minutesUntilFull: number | null;
   } | null;
+  // The next garage after `best` that also has comfortable room: plan B
+  // when the first one turns out to be full on arrival.
+  runnerUp: { parking: Parking; km: number } | null;
 };
 
 // Fewer free spaces than this is too close to "full" to send someone there:
@@ -69,9 +72,17 @@ export function suggestGarage(
     .sort((a, b) => a.km - b.km);
 
   let passedOver: Suggestion["passedOver"] = null;
+  let best: { parking: Parking; km: number } | null = null;
   for (const { parking, km } of byDistance) {
     const reason = reasonToPass(parking, trendsById[parking.id], now);
-    if (reason === null) return { best: parking, bestKm: km, passedOver };
+    if (reason === null) {
+      if (best) {
+        return { best: best.parking, bestKm: best.km, passedOver, runnerUp: { parking, km } };
+      }
+      best = { parking, km };
+      continue;
+    }
+    if (best) continue;
     // Only the nearest one is worth explaining.
     passedOver ??= {
       parking,
@@ -83,30 +94,39 @@ export function suggestGarage(
           : null,
     };
   }
-  return null;
+  return best ? { best: best.parking, bestKm: best.km, passedOver, runnerUp: null } : null;
 }
 
 // The Park & Ride closest to a point, among the live garages and the car
 // parks without a count. A live one only counts while it can be relied on:
-// pointing someone to a full Park & Ride helps nobody.
+// pointing someone to a full Park & Ride helps nobody. `freeSpaces` is the
+// live count, or null for a car park that doesn't publish one.
+export type ParkAndRideHint = { id: string; name: string; km: number; freeSpaces: number | null };
+
 export function nearestParkAndRide(
   parkings: Parking[],
   extras: DirectoryEntry[],
   origin: LatLng,
   now: number,
-): { id: string; name: string; km: number } | null {
-  let nearest: { id: string; name: string; km: number } | null = null;
-  const consider = (id: string, name: string, lat: number | null, lng: number | null) => {
+): ParkAndRideHint | null {
+  let nearest: ParkAndRideHint | null = null;
+  const consider = (
+    id: string,
+    name: string,
+    lat: number | null,
+    lng: number | null,
+    freeSpaces: number | null,
+  ) => {
     if (lat === null || lng === null) return;
     const km = distanceKm(origin, { lat, lng });
-    if (!nearest || km < nearest.km) nearest = { id, name, km };
+    if (!nearest || km < nearest.km) nearest = { id, name, km, freeSpaces };
   };
   for (const p of parkings) {
     if (p.parkAndRide && reasonToPass(p, undefined, now) === null) {
-      consider(p.id, p.name, p.lat, p.lng);
+      consider(p.id, p.name, p.lat, p.lng, p.freeSpaces);
     }
   }
-  for (const e of extras) if (e.parkAndRide) consider(e.id, e.name, e.lat, e.lng);
+  for (const e of extras) if (e.parkAndRide) consider(e.id, e.name, e.lat, e.lng, null);
   return nearest;
 }
 
