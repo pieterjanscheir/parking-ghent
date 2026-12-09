@@ -357,6 +357,10 @@
     "payNoCash": "no acepta efectivo",
     "payCash": "acepta efectivo"
   },
+  "accessible": {
+    "summary": "Plazas para personas con discapacidad: {count, plural, one {# plaza} other {# plazas}} a menos de {radius} m, la más cercana a unos {metres} m",
+    "onMap": "En el mapa"
+  },
   "street": {
     "label": "Aparcar en la calle en {place}:",
     "zones": {

@@ -357,6 +357,10 @@
     "payNoCash": "does not take cash",
     "payCash": "takes cash"
   },
+  "accessible": {
+    "summary": "Disabled parking: {count, plural, one {# space} other {# spaces}} within {radius} m, nearest about {metres} m away",
+    "onMap": "On the map"
+  },
   "street": {
     "label": "Street parking at {place}:",
     "zones": {

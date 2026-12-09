@@ -357,6 +357,10 @@
     "payNoCash": "n’accepte pas les espèces",
     "payCash": "accepte les espèces"
   },
+  "accessible": {
+    "summary": "Places pour personnes handicapées : {count, plural, one {# place} other {# places}} dans un rayon de {radius} m, la plus proche à environ {metres} m",
+    "onMap": "Sur la carte"
+  },
   "street": {
     "label": "Stationnement en rue à {place} :",
     "zones": {

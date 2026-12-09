@@ -64,6 +64,7 @@ import {
   type ParkingFiltersValue,
 } from "./parking-filters";
 import { AutoRefreshControl } from "./auto-refresh-control";
+import { AccessibleParkingNote } from "./accessible-parking-note";
 import { DestinationAdvice } from "./destination-advice";
 import { DestinationSearch } from "./destination-search";
 import { ExtraParkingCard } from "./extra-parking-card";
@@ -335,7 +336,10 @@ export function ParkingOverview({
               parkAndRide={advice.parkAndRide}
             >
               {destination ? (
-                <StreetZoneNote place={destination.name} at={destination} />
+                <>
+                  <StreetZoneNote place={destination.name} at={destination} />
+                  <AccessibleParkingNote at={destination} />
+                </>
               ) : null}
             </DestinationAdvice>
           ) : null}
