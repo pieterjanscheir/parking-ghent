@@ -357,6 +357,10 @@
     "payNoCash": "nimmt kein Bargeld",
     "payCash": "nimmt Bargeld"
   },
+  "accessible": {
+    "summary": "Behindertenparkplätze: {count, plural, one {# Platz} other {# Plätze}} im Umkreis von {radius} m, der nächste etwa {metres} m entfernt",
+    "onMap": "Auf der Karte"
+  },
   "street": {
     "label": "Parken an der Straße bei {place}:",
     "zones": {

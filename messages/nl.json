@@ -357,6 +357,10 @@
     "payNoCash": "neemt geen cash aan",
     "payCash": "neemt cash aan"
   },
+  "accessible": {
+    "summary": "Parkeerplaatsen voor personen met een handicap: {count, plural, one {# plaats} other {# plaatsen}} binnen {radius} m, dichtste op ongeveer {metres} m",
+    "onMap": "Op de kaart"
+  },
   "street": {
     "label": "Parkeren op straat bij {place}:",
     "zones": {
