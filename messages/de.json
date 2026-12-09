@@ -292,6 +292,8 @@
     },
     "none": "Derzeit hat kein Parkhaus mit Live-Zählung ausreichend freie Plätze. Sehen Sie in der Liste unten nach oder wählen Sie einen Park & Ride.",
     "parkAndRide": "Lieber nicht ins Zentrum fahren? Nächster Park & Ride:",
+    "runnerUp": "Plan B, falls es voll ist:",
+    "noLiveCount": "keine Live-Zählung",
     "details": "Details",
     "walkRoute": "Fußweg ab diesem Parkhaus",
     "walkRouteLabel": "Fußweg von {garage} nach {place}"

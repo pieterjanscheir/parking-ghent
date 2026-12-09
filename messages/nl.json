@@ -292,6 +292,8 @@
     },
     "none": "Geen enkele garage met een live telling heeft nu comfortabel plaats. Bekijk de lijst hieronder of kies een Park & Ride.",
     "parkAndRide": "Liever niet tot in het centrum rijden? Dichtste Park & Ride:",
+    "runnerUp": "Plan B als ze vol is:",
+    "noLiveCount": "geen live telling",
     "details": "Details",
     "walkRoute": "Wandelroute vanaf deze parking",
     "walkRouteLabel": "Wandelroute van {garage} naar {place}"

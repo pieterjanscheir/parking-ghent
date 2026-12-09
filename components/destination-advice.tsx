@@ -2,7 +2,7 @@ import { ExternalLink, Footprints, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { LatLng } from "@/lib/geo";
-import type { Suggestion } from "@/lib/recommend";
+import type { ParkAndRideHint, Suggestion } from "@/lib/recommend";
 import { ParkingActions } from "./parking-actions";
 import { useFormatDistance } from "./use-labels";
 
@@ -13,7 +13,7 @@ type Props = {
   // The destination's position, for a walking route from the garage to it.
   destination?: LatLng | null;
   suggestion: Suggestion | null;
-  parkAndRide: { id: string; name: string; km: number } | null;
+  parkAndRide: ParkAndRideHint | null;
   // An extra line at the bottom of the panel (street parking at the
   // destination).
   children?: React.ReactNode;
@@ -103,6 +103,21 @@ export function DestinationAdvice({
               </a>
             </p>
           ) : null}
+          {suggestion.runnerUp ? (
+            <p className="mt-2 border-t border-primary/15 pt-2 text-xs text-muted-foreground">
+              {t("runnerUp")}{" "}
+              <Link
+                href={`/parkings/${encodeURIComponent(suggestion.runnerUp.parking.id)}`}
+                className="font-medium text-foreground underline-offset-4 hover:underline"
+              >
+                {suggestion.runnerUp.parking.name}
+              </Link>{" "}
+              · {formatDistance(suggestion.runnerUp.km, walking)} ·{" "}
+              <span className="text-foreground">
+                {t("free", { count: suggestion.runnerUp.parking.freeSpaces })}
+              </span>
+            </p>
+          ) : null}
         </>
       ) : (
         <p className="mt-2 text-sm text-muted-foreground">{t("none")}</p>
@@ -117,7 +132,14 @@ export function DestinationAdvice({
           >
             {parkAndRide.name}
           </Link>{" "}
-          ({formatDistance(parkAndRide.km)})
+          · {formatDistance(parkAndRide.km)} ·{" "}
+          {parkAndRide.freeSpaces !== null ? (
+            <span className="text-foreground">
+              {t("free", { count: parkAndRide.freeSpaces })}
+            </span>
+          ) : (
+            t("noLiveCount")
+          )}
         </p>
       ) : null}
       {children}

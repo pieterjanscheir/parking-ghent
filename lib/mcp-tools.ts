@@ -259,7 +259,14 @@ export function findParking(src: Sources, input: { destination?: string; lat?: n
     why_not_the_nearest: passed ? `${passed.parking.name} is closer but ${PASS_REASON[passed.reason]}.` : null,
     other_garages_with_space: others,
     nearest_park_and_ride: ride
-      ? { id: ride.id, name: ride.name, distance_m: Math.round(ride.km * 1000), url: pageUrl(src, ride.id) }
+      ? {
+          id: ride.id,
+          name: ride.name,
+          distance_m: Math.round(ride.km * 1000),
+          // Null when this car park doesn't publish a live count.
+          free_spaces: ride.freeSpaces,
+          url: pageUrl(src, ride.id),
+        }
       : null,
     nearest_car_parks_without_live_count: uncounted,
     see_on_the_website: src.city.hasPages ? `${src.siteUrl}/en?${link}` : null,

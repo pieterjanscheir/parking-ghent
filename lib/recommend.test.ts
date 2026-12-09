@@ -109,6 +109,18 @@ describe("suggestGarage", () => {
     expect(result?.bestKm).toBeLessThan(0.15);
   });
 
+  it("names the next garage with room as plan B, skipping one without", () => {
+    const fullMiddle = { ...middle, freeSpaces: 0, bucket: "full" as const };
+    const result = suggestGarage([far, near, fullMiddle], GRAVENSTEEN, {}, NOW);
+    expect(result?.best.id).toBe("near");
+    expect(result?.runnerUp?.parking.id).toBe("far");
+    expect(result?.runnerUp?.km).toBeGreaterThan(result!.bestKm);
+  });
+
+  it("has no plan B when only one garage has room", () => {
+    expect(suggestGarage([near], GRAVENSTEEN, {}, NOW)?.runnerUp).toBeNull();
+  });
+
   it.each([
     ["closed", { isOpen: false }],
     ["noData", { hasLiveData: false }],
@@ -183,8 +195,13 @@ describe("nearestParkAndRide", () => {
     const liveRide = garage({ id: "live-ride", name: "Live ride", parkAndRide: true, lat: 51.03, lng: 3.7 });
     const closeLot = lot({ id: "pr-close", name: "Close lot", lat: 51.06, lng: 3.715 });
     const result = nearestParkAndRide([near, liveRide], [lot({}), closeLot], GRAVENSTEEN, NOW);
-    expect(result).toMatchObject({ id: "pr-close", name: "Close lot" });
+    expect(result).toMatchObject({ id: "pr-close", name: "Close lot", freeSpaces: null });
     expect(result?.km).toBeLessThan(1);
+  });
+
+  it("carries the live count of a Park & Ride that has one", () => {
+    const liveRide = garage({ id: "live-ride", parkAndRide: true, freeSpaces: 123 });
+    expect(nearestParkAndRide([liveRide], [], GRAVENSTEEN, NOW)?.freeSpaces).toBe(123);
   });
 
   it("skips ordinary garages, and a live Park & Ride that is closed or full", () => {

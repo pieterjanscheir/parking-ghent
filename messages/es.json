@@ -292,6 +292,8 @@
     },
     "none": "Ahora mismo ningún aparcamiento con recuento en directo tiene plazas suficientes. Consulta la lista de abajo o elige un Park & Ride.",
     "parkAndRide": "¿Prefieres no entrar al centro en coche? Park & Ride más cercano:",
+    "runnerUp": "Plan B si está lleno:",
+    "noLiveCount": "sin recuento en directo",
     "details": "Detalles",
     "walkRoute": "Ruta a pie desde este aparcamiento",
     "walkRouteLabel": "Ruta a pie de {garage} a {place}"
