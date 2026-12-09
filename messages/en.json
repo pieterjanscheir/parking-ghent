@@ -361,6 +361,11 @@
     "summary": "Disabled parking: {count, plural, one {# space} other {# spaces}} within {radius} m, nearest about {metres} m away",
     "onMap": "On the map"
   },
+  "closures": {
+    "title": "Road works on the way in:",
+    "closed": "{count, plural, one {A street on the recommended route is closed} other {# streets on the recommended route are closed}} until {until}. Shown in red on the map.",
+    "partly": "{count, plural, one {A street on the recommended route is partly closed} other {# streets on the recommended route are partly closed}} until {until}. Shown in red on the map."
+  },
   "street": {
     "label": "Street parking at {place}:",
     "zones": {

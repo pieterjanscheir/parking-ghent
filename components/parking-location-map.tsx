@@ -25,12 +25,15 @@ export function ParkingLocationMap({
   parking,
   plainMarker,
   routes = [],
+  closedLines = [],
 }: {
   parking: Pick<Parking, "name" | "lat" | "lng"> | Parking;
   // For a car park without a live count: what the marker says instead.
   plainMarker?: { parkAndRide: boolean };
   // The city's recommended streets between the ring road and this car park.
   routes?: RouteLine[];
+  // Stretches of those routes closed by road works right now, drawn in red.
+  closedLines?: RouteLine[];
 }) {
   const t = useTranslations("settings");
   const tDetail = useTranslations("detail");
@@ -63,6 +66,7 @@ export function ParkingLocationMap({
           closedLabel={tCommon("closed")}
           label={label}
           routes={routes}
+          closedLines={closedLines}
         />
       )}
       {routes.length > 0 && ready && provider !== "google" ? (

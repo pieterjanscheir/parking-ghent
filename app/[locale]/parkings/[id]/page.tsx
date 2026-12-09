@@ -1,7 +1,7 @@
 import { Suspense, cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import {
   ChevronLeft,
   Clock,
@@ -9,6 +9,7 @@ import {
   Leaf,
   MapPin,
   Building2,
+  Construction,
 } from "lucide-react";
 import {
   fetchExtraParkingById,
@@ -17,7 +18,8 @@ import {
   fetchParkings,
   serverClock,
 } from "@/lib/parkings";
-import { fetchApproachRoutes, routesForGarage } from "@/lib/approach-routes";
+import { fetchApproachRoutes, routesForGarage, type RouteLine } from "@/lib/approach-routes";
+import { closuresOnRoutes, fetchRoadClosures } from "@/lib/road-closures";
 import { formatDistance, walkingMinutes } from "@/lib/geo";
 import { COMFORTABLE_SPACES, nearbyAlternatives } from "@/lib/recommend";
 import {
@@ -134,10 +136,13 @@ export default async function ParkingDetailPage({ params }: Props) {
   // Normally the same cached feed as above. If the cache just expired and
   // the feed fails this time, the page goes without the alternatives rather
   // than fail: the garage itself was read fine.
-  const [allParkings, routes] = await Promise.all([
+  const [allParkings, routes, roadClosures] = await Promise.all([
     fetchParkings().catch(() => []),
     approachRoutes(parking.name),
+    // Works on the way in are a bonus warning: without them the page is fine.
+    fetchRoadClosures().catch(() => []),
   ]);
+  const closures = closuresOnRoutes(roadClosures, routes, serverClock());
   const alternatives = nearbyAlternatives(parking, allParkings, serverClock());
   const tAlt = await getTranslations("alternatives");
   const tAdvice = await getTranslations("advice");
@@ -371,8 +376,44 @@ export default async function ParkingDetailPage({ params }: Props) {
         </section>
       ) : null}
 
-      <ParkingLocationMap parking={parking} routes={routes} />
+      {closures ? <ClosuresNote {...closures} /> : null}
+      <ParkingLocationMap
+        parking={parking}
+        routes={routes}
+        closedLines={closures?.lines ?? []}
+      />
     </div>
+  );
+}
+
+// "Road works on the way in: 1 closure on the recommended route, until
+// 18 December." Above the map, which draws the closed stretches in red.
+async function ClosuresNote({
+  count,
+  anyFull,
+  until,
+}: {
+  count: number;
+  anyFull: boolean;
+  until: number;
+  lines: RouteLine[];
+}) {
+  const t = await getTranslations("closures");
+  const format = await getFormatter();
+  return (
+    <p
+      role="note"
+      className="mb-3 flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-sm"
+    >
+      <Construction className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />
+      <span>
+        <span className="font-medium">{t("title")}</span>{" "}
+        {t(anyFull ? "closed" : "partly", {
+          count,
+          until: format.dateTime(until, { day: "numeric", month: "long", timeZone: "Europe/Brussels" }),
+        })}
+      </span>
+    </p>
   );
 }
 

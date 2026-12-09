@@ -361,6 +361,11 @@
     "summary": "Places pour personnes handicapées : {count, plural, one {# place} other {# places}} dans un rayon de {radius} m, la plus proche à environ {metres} m",
     "onMap": "Sur la carte"
   },
+  "closures": {
+    "title": "Travaux sur l’itinéraire :",
+    "closed": "{count, plural, one {Une rue de l’itinéraire conseillé est fermée} other {# rues de l’itinéraire conseillé sont fermées}} jusqu’au {until}. En rouge sur la carte.",
+    "partly": "{count, plural, one {Une rue de l’itinéraire conseillé est partiellement fermée} other {# rues de l’itinéraire conseillé sont partiellement fermées}} jusqu’au {until}. En rouge sur la carte."
+  },
   "street": {
     "label": "Stationnement en rue à {place} :",
     "zones": {
