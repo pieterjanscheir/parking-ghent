@@ -37,6 +37,7 @@ export function ParkingLocationMap({
 }) {
   const t = useTranslations("settings");
   const tDetail = useTranslations("detail");
+  const tClosures = useTranslations("closures");
   const tCommon = useTranslations("common");
   const locale = useLocale();
   const { provider, ready, setProvider } = useMapProvider();
@@ -73,6 +74,7 @@ export function ParkingLocationMap({
         <p className="border-t border-border/60 px-4 py-2.5 text-xs text-muted-foreground">
           <span className="font-medium text-foreground">{tDetail("routesTitle")}.</span>{" "}
           {tDetail("routesNote")}
+          {closedLines.length > 0 ? <> {tClosures("onMap")}</> : null}
         </p>
       ) : null}
       <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/60 px-4 py-2.5 text-xs text-muted-foreground">

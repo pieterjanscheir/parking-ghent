@@ -363,8 +363,9 @@
   },
   "closures": {
     "title": "Travaux sur l’itinéraire :",
-    "closed": "{count, plural, one {Une rue de l’itinéraire conseillé est fermée} other {# rues de l’itinéraire conseillé sont fermées}} jusqu’au {until}. En rouge sur la carte.",
-    "partly": "{count, plural, one {Une rue de l’itinéraire conseillé est partiellement fermée} other {# rues de l’itinéraire conseillé sont partiellement fermées}} jusqu’au {until}. En rouge sur la carte."
+    "summary": "{count, plural, one {une fermeture sur l’itinéraire conseillé, jusqu’au {until}.} other {# fermetures sur l’itinéraire conseillé ; la dernière se termine le {until}.}}",
+    "partly": "{count, plural, one {La rue reste partiellement ouverte.} other {Les rues restent partiellement ouvertes.}}",
+    "onMap": "Les travaux sur l’itinéraire sont en rouge."
   },
   "street": {
     "label": "Stationnement en rue à {place} :",

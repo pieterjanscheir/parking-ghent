@@ -363,8 +363,9 @@
   },
   "closures": {
     "title": "Obras en el acceso:",
-    "closed": "{count, plural, one {Una calle de la ruta recomendada está cortada} other {# calles de la ruta recomendada están cortadas}} hasta el {until}. En rojo en el mapa.",
-    "partly": "{count, plural, one {Una calle de la ruta recomendada está cortada parcialmente} other {# calles de la ruta recomendada están cortadas parcialmente}} hasta el {until}. En rojo en el mapa."
+    "summary": "{count, plural, one {un corte en la ruta recomendada, hasta el {until}.} other {# cortes en la ruta recomendada; el último termina el {until}.}}",
+    "partly": "{count, plural, one {La calle sigue parcialmente abierta.} other {Las calles siguen parcialmente abiertas.}}",
+    "onMap": "Las obras en la ruta aparecen en rojo."
   },
   "street": {
     "label": "Aparcar en la calle en {place}:",

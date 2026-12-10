@@ -1,7 +1,7 @@
 import { Suspense, cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   ChevronLeft,
   Clock,
@@ -9,7 +9,6 @@ import {
   Leaf,
   MapPin,
   Building2,
-  Construction,
 } from "lucide-react";
 import {
   fetchExtraParkingById,
@@ -18,7 +17,7 @@ import {
   fetchParkings,
   serverClock,
 } from "@/lib/parkings";
-import { fetchApproachRoutes, routesForGarage, type RouteLine } from "@/lib/approach-routes";
+import { fetchApproachRoutes, routesForGarage } from "@/lib/approach-routes";
 import { closuresOnRoutes, fetchRoadClosures } from "@/lib/road-closures";
 import { formatDistance, walkingMinutes } from "@/lib/geo";
 import { COMFORTABLE_SPACES, nearbyAlternatives } from "@/lib/recommend";
@@ -38,6 +37,7 @@ import {
 import { ParkingLabel } from "@/components/parking-label";
 import { AvailabilityGauge } from "@/components/availability-gauge";
 import { DataFreshness } from "@/components/data-freshness";
+import { ClosuresNote } from "@/components/closures-note";
 import { ExtraParkingDetail } from "@/components/extra-parking-detail";
 import { FacilityBadges } from "@/components/facility-badges";
 import { FavoriteButton } from "@/components/favorite-button";
@@ -125,24 +125,21 @@ export default async function ParkingDetailPage({ params }: Props) {
     // it, so its page still works.
     const entry = await fetchExtraParkingById(key);
     if (!entry) throw err;
-    return <ExtraParkingDetail entry={entry} routes={await approachRoutes(entry.name)} />;
+    return <ExtraParkingDetail entry={entry} {...await approachAndClosures(entry.name)} />;
   }
   if (!detail) {
     const entry = await fetchExtraParkingById(key);
     if (!entry) notFound();
-    return <ExtraParkingDetail entry={entry} routes={await approachRoutes(entry.name)} />;
+    return <ExtraParkingDetail entry={entry} {...await approachAndClosures(entry.name)} />;
   }
   const { parking } = detail;
   // Normally the same cached feed as above. If the cache just expired and
   // the feed fails this time, the page goes without the alternatives rather
   // than fail: the garage itself was read fine.
-  const [allParkings, routes, roadClosures] = await Promise.all([
+  const [allParkings, { routes, closures }] = await Promise.all([
     fetchParkings().catch(() => []),
-    approachRoutes(parking.name),
-    // Works on the way in are a bonus warning: without them the page is fine.
-    fetchRoadClosures().catch(() => []),
+    approachAndClosures(parking.name),
   ]);
-  const closures = closuresOnRoutes(roadClosures, routes, serverClock());
   const alternatives = nearbyAlternatives(parking, allParkings, serverClock());
   const tAlt = await getTranslations("alternatives");
   const tAdvice = await getTranslations("advice");
@@ -386,35 +383,15 @@ export default async function ParkingDetailPage({ params }: Props) {
   );
 }
 
-// "Road works on the way in: 1 closure on the recommended route, until
-// 18 December." Above the map, which draws the closed stretches in red.
-async function ClosuresNote({
-  count,
-  anyFull,
-  until,
-}: {
-  count: number;
-  anyFull: boolean;
-  until: number;
-  lines: RouteLine[];
-}) {
-  const t = await getTranslations("closures");
-  const format = await getFormatter();
-  return (
-    <p
-      role="note"
-      className="mb-3 flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-sm"
-    >
-      <Construction className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />
-      <span>
-        <span className="font-medium">{t("title")}</span>{" "}
-        {t(anyFull ? "closed" : "partly", {
-          count,
-          until: format.dateTime(until, { day: "numeric", month: "long", timeZone: "Europe/Brussels" }),
-        })}
-      </span>
-    </p>
-  );
+
+// The recommended streets in and out, and the road works on them right now.
+// Works on the way in are a bonus warning: without them the page is fine.
+async function approachAndClosures(garageName: string) {
+  const [routes, roadClosures] = await Promise.all([
+    approachRoutes(garageName),
+    fetchRoadClosures().catch(() => []),
+  ]);
+  return { routes, closures: closuresOnRoutes(roadClosures, routes, serverClock()) };
 }
 
 // The recommended streets in and out, or none when the city has no route

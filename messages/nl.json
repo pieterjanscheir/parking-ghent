@@ -363,8 +363,9 @@
   },
   "closures": {
     "title": "Wegenwerken op de route:",
-    "closed": "{count, plural, one {Een straat op de aanbevolen route is afgesloten} other {# straten op de aanbevolen route zijn afgesloten}} tot {until}. In het rood op de kaart.",
-    "partly": "{count, plural, one {Een straat op de aanbevolen route is deels afgesloten} other {# straten op de aanbevolen route zijn deels afgesloten}} tot {until}. In het rood op de kaart."
+    "summary": "{count, plural, one {een afsluiting op de aanbevolen route, tot {until}.} other {# afsluitingen op de aanbevolen route; de laatste loopt tot {until}.}}",
+    "partly": "{count, plural, one {De straat blijft deels open.} other {De straten blijven deels open.}}",
+    "onMap": "Wegenwerken op de route staan in het rood."
   },
   "street": {
     "label": "Parkeren op straat bij {place}:",
