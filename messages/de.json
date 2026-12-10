@@ -357,6 +357,10 @@
     "payNoCash": "nimmt kein Bargeld",
     "payCash": "nimmt Bargeld"
   },
+  "shopAndGo": {
+    "summary": "Nur kurz halten? Shop & Go: {minutes} Min. kostenlos, {count, plural, one {# Platz} other {# Plätze}} im Umkreis von {radius} m, der nächste etwa {metres} m entfernt (Parkscheibe, 7–19 Uhr; Schild beachten)",
+    "onMap": "Auf der Karte"
+  },
   "accessible": {
     "summary": "Behindertenparkplätze: {count, plural, one {# Platz} other {# Plätze}} im Umkreis von {radius} m, der nächste etwa {metres} m entfernt",
     "onMap": "Auf der Karte"
