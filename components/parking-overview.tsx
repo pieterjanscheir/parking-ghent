@@ -65,6 +65,7 @@ import {
 } from "./parking-filters";
 import { AutoRefreshControl } from "./auto-refresh-control";
 import { AccessibleParkingNote } from "./accessible-parking-note";
+import { ShopAndGoNote } from "./shop-and-go-note";
 import { DestinationAdvice } from "./destination-advice";
 import { StreetSpacesNote } from "./street-spaces-note";
 import { DestinationSearch } from "./destination-search";
@@ -341,6 +342,7 @@ export function ParkingOverview({
                   <StreetZoneNote place={destination.name} at={destination} />
                   <StreetSpacesNote at={destination} />
                   <AccessibleParkingNote at={destination} />
+                  <ShopAndGoNote at={destination} />
                 </>
               ) : null}
             </DestinationAdvice>

@@ -357,6 +357,10 @@
     "payNoCash": "n’accepte pas les espèces",
     "payCash": "accepte les espèces"
   },
+  "shopAndGo": {
+    "summary": "Un arrêt rapide ? Shop & Go : gratuit {minutes} min, {count, plural, one {# place} other {# places}} dans un rayon de {radius} m, la plus proche à environ {metres} m (disque de stationnement, 7–19 h ; vérifiez le panneau)",
+    "onMap": "Sur la carte"
+  },
   "accessible": {
     "summary": "Places pour personnes handicapées : {count, plural, one {# place} other {# places}} dans un rayon de {radius} m, la plus proche à environ {metres} m",
     "onMap": "Sur la carte"

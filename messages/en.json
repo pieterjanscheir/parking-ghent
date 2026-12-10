@@ -357,6 +357,10 @@
     "payNoCash": "does not take cash",
     "payCash": "takes cash"
   },
+  "shopAndGo": {
+    "summary": "Quick stop? Shop & Go: free for {minutes} min, {count, plural, one {# space} other {# spaces}} within {radius} m, nearest about {metres} m away (parking disc, 7–19 h; check the sign)",
+    "onMap": "On the map"
+  },
   "accessible": {
     "summary": "Disabled parking: {count, plural, one {# space} other {# spaces}} within {radius} m, nearest about {metres} m away",
     "onMap": "On the map"

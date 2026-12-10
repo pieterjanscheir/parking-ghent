@@ -357,6 +357,10 @@
     "payNoCash": "neemt geen cash aan",
     "payCash": "neemt cash aan"
   },
+  "shopAndGo": {
+    "summary": "Even snel iets doen? Shop & Go: {minutes} min gratis, {count, plural, one {# plaats} other {# plaatsen}} binnen {radius} m, dichtstbij op ongeveer {metres} m (parkeerschijf, 7–19 u; kijk op het bord)",
+    "onMap": "Op de kaart"
+  },
   "accessible": {
     "summary": "Parkeerplaatsen voor personen met een handicap: {count, plural, one {# plaats} other {# plaatsen}} binnen {radius} m, dichtste op ongeveer {metres} m",
     "onMap": "Op de kaart"
