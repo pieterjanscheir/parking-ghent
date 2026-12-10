@@ -5,6 +5,7 @@ import type { LatLng } from "@/lib/geo";
 import type { ParkAndRideHint, Suggestion } from "@/lib/recommend";
 import { ParkingActions } from "./parking-actions";
 import { useFormatDistance } from "./use-labels";
+import { UsuallyFullNote } from "./usually-full-note";
 
 type Props = {
   // Where the distances are measured from: the destination's name, or null
@@ -88,6 +89,7 @@ export function DestinationAdvice({
                   : t(`passed.${passed.reason}`, { name: passed.parking.name })
               : t("nearestToo")}
           </p>
+          <UsuallyFullNote garageId={suggestion.best.id} />
           {walkUrl && place ? (
             <p className="mt-2">
               <a

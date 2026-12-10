@@ -290,6 +290,7 @@
       "almostFull": "{name} está más cerca, pero solo le {count, plural, one {queda # plaza} other {quedan # plazas}}.",
       "fillingUp": "{name} está más cerca, pero probablemente se llene en unos {minutes} min."
     },
+    "usuallyFull": "Un {weekday} normal suele estar lleno hacia las {time}: ve pronto o ten en cuenta el plan B.",
     "none": "Ahora mismo ningún aparcamiento con recuento en directo tiene plazas suficientes. Consulta la lista de abajo o elige un Park & Ride.",
     "parkAndRide": "¿Prefieres no entrar al centro en coche? Park & Ride más cercano:",
     "runnerUp": "Plan B si está lleno:",

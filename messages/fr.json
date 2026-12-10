@@ -290,6 +290,7 @@
       "almostFull": "{name} est plus proche, mais il ne reste que {count, plural, one {# place} other {# places}}.",
       "fillingUp": "{name} est plus proche, mais sera probablement complet dans environ {minutes} min."
     },
+    "usuallyFull": "Un {weekday} ordinaire, souvent complet vers {time} : partez vite, ou gardez le plan B en tête.",
     "none": "Aucun parking avec comptage en direct n’a assez de places pour le moment. Consultez la liste ci-dessous ou choisissez un Park & Ride.",
     "parkAndRide": "Vous préférez ne pas entrer en voiture dans le centre ? Park & Ride le plus proche :",
     "runnerUp": "Plan B s’il est complet :",
