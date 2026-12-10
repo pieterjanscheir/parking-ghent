@@ -52,6 +52,7 @@ export function suggestGarageAt(
 
 // Whether the pattern knows any garage at that hour well enough to say
 // something: without that, "no garage usually has room" would be a guess.
+// Only garages the planner can place on the map count, as in suggestGarageAt.
 export function hasPatternAt(
   parkings: Parking[],
   profile: Profile | null,
@@ -59,6 +60,7 @@ export function hasPatternAt(
   hour: number,
 ): boolean {
   return parkings.some((parking) => {
+    if (parking.lat === null || parking.lng === null) return false;
     const typical = typicalAt(profile, parking.id, weekday, hour);
     return typical !== null && typical.days >= PLAN_MIN_DAYS;
   });

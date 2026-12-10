@@ -57,4 +57,9 @@ describe("hasPatternAt", () => {
     expect(hasPatternAt([NEAR], profile({}), SAT, 14)).toBe(false);
     expect(hasPatternAt([NEAR], null, SAT, 14)).toBe(false);
   });
+
+  it("ignores a garage the planner can't place", () => {
+    const nowhere = { id: "nowhere", name: "nowhere", lat: null, lng: null } as unknown as Parking;
+    expect(hasPatternAt([nowhere], profile({ nowhere: [200, 3] }), SAT, 14)).toBe(false);
+  });
 });
