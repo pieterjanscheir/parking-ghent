@@ -66,6 +66,7 @@ import {
 import { AutoRefreshControl } from "./auto-refresh-control";
 import { AccessibleParkingNote } from "./accessible-parking-note";
 import { DestinationAdvice } from "./destination-advice";
+import { StreetSpacesNote } from "./street-spaces-note";
 import { DestinationSearch } from "./destination-search";
 import { ExtraParkingCard } from "./extra-parking-card";
 import { ParkedBanner } from "./parked-here";
@@ -338,6 +339,7 @@ export function ParkingOverview({
               {destination ? (
                 <>
                   <StreetZoneNote place={destination.name} at={destination} />
+                  <StreetSpacesNote at={destination} />
                   <AccessibleParkingNote at={destination} />
                 </>
               ) : null}

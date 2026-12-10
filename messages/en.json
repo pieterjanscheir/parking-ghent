@@ -367,6 +367,13 @@
     "partly": "{count, plural, one {The street stays partly open.} other {The streets stay partly open.}}",
     "onMap": "Road works on the route are shown in red."
   },
+  "streetSpaces": {
+    "some": "Street parking for visitors: {count, plural, one {about # space} other {about # spaces}} within {radius} m.",
+    "free": "{count, plural, one {One of them is free.} other {# of them are free.}}",
+    "disc": "{count, plural, one {One of them is free with a parking disc (blue zone).} other {# of them are free with a parking disc (blue zone).}}",
+    "noLiveCount": "No live count, so they may all be taken.",
+    "none": "No street parking for visitors within {radius} m: take a garage."
+  },
   "street": {
     "label": "Street parking at {place}:",
     "zones": {
