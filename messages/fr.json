@@ -367,6 +367,12 @@
     "partly": "{count, plural, one {La rue reste partiellement ouverte.} other {Les rues restent partiellement ouvertes.}}",
     "onMap": "Les travaux sur l’itinéraire sont en rouge."
   },
+  "streetSpaces": {
+    "some": "Stationnement en voirie pour les visiteurs : {count, plural, one {environ # place} other {environ # places}} dans un rayon de {radius} m.",
+    "free": "{count, plural, one {L’une d’elles est gratuite.} other {# d’entre elles sont gratuites.}}",
+    "noLiveCount": "Pas de comptage en direct : elles peuvent toutes être prises.",
+    "none": "Pas de stationnement en voirie pour les visiteurs dans un rayon de {radius} m : prenez un parking."
+  },
   "street": {
     "label": "Stationnement en rue à {place} :",
     "zones": {

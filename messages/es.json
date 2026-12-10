@@ -367,6 +367,12 @@
     "partly": "{count, plural, one {La calle sigue parcialmente abierta.} other {Las calles siguen parcialmente abiertas.}}",
     "onMap": "Las obras en la ruta aparecen en rojo."
   },
+  "streetSpaces": {
+    "some": "Aparcamiento en la calle para visitantes: {count, plural, one {unas # plaza} other {unas # plazas}} a menos de {radius} m.",
+    "free": "{count, plural, one {Una de ellas es gratuita.} other {# de ellas son gratuitas.}}",
+    "noLiveCount": "Sin recuento en directo, así que pueden estar todas ocupadas.",
+    "none": "No hay aparcamiento en la calle para visitantes a menos de {radius} m: usa un parking."
+  },
   "street": {
     "label": "Aparcar en la calle en {place}:",
     "zones": {
