@@ -291,6 +291,23 @@
       "fillingUp": "{name} liegt näher, ist aber voraussichtlich in etwa {minutes} Min. voll."
     },
     "usuallyFull": "An einem normalen {weekday} meist gegen {time} voll: fahren Sie bald los oder denken Sie an Plan B.",
+    "arrival": {
+      "label": "Ankunft:",
+      "now": "Jetzt",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "hour": "Uhrzeit"
+    },
+    "planned": {
+      "free": "meist etwa {count, plural, one {# Platz} other {# Plätze}} frei gegen {time}",
+      "passed": {
+        "usuallyFull": "{name} ist näher, aber gegen {time} meist voll.",
+        "noPattern": "{name} ist näher, aber dafür gibt es noch kein Muster."
+      },
+      "none": "Kein Parkhaus hat gegen {time} meist genug Platz. Denken Sie an ein Park & Ride.",
+      "noPattern": "Es gibt noch kein Muster zum Planen. Wählen Sie „Jetzt“ für die Live-Zahlen.",
+      "source": "Aus den eigenen Messungen dieser Seite: ein Muster, kein Versprechen. Prüfen Sie vor der Abfahrt die Live-Zahl."
+    },
     "none": "Derzeit hat kein Parkhaus mit Live-Zählung ausreichend freie Plätze. Sehen Sie in der Liste unten nach oder wählen Sie einen Park & Ride.",
     "parkAndRide": "Lieber nicht ins Zentrum fahren? Nächster Park & Ride:",
     "runnerUp": "Plan B, falls es voll ist:",

@@ -291,6 +291,23 @@
       "fillingUp": "{name} ligt dichter, maar is wellicht volzet binnen ongeveer {minutes} min."
     },
     "usuallyFull": "Op een gewone {weekday} meestal vol rond {time}: ga snel, of hou plan B in gedachten.",
+    "arrival": {
+      "label": "Aankomst:",
+      "now": "Nu",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "hour": "Uur"
+    },
+    "planned": {
+      "free": "meestal ongeveer {count, plural, one {# plaats} other {# plaatsen}} vrij rond {time}",
+      "passed": {
+        "usuallyFull": "{name} ligt dichter, maar is rond {time} meestal vol.",
+        "noPattern": "{name} ligt dichter, maar daarvoor is er nog geen patroon."
+      },
+      "none": "Geen enkele garage heeft rond {time} meestal ruim plaats. Overweeg een Park & Ride.",
+      "noPattern": "Er is nog geen patroon om mee te plannen. Kies “Nu” voor de live tellingen.",
+      "source": "Uit de eigen metingen van deze site: een patroon, geen belofte. Kijk voor vertrek naar de live telling."
+    },
     "none": "Geen enkele garage met een live telling heeft nu comfortabel plaats. Bekijk de lijst hieronder of kies een Park & Ride.",
     "parkAndRide": "Liever niet tot in het centrum rijden? Dichtste Park & Ride:",
     "runnerUp": "Plan B als ze vol is:",

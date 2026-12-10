@@ -1,7 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import { ExternalLink, Footprints, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { LatLng } from "@/lib/geo";
+import type { Parking } from "@/lib/parkings.schema";
+import { ArrivalPicker, arrivalWeekday, type Arrival } from "./arrival-picker";
+import { PlannedAdvice } from "./planned-advice";
 import type { ParkAndRideHint, Suggestion } from "@/lib/recommend";
 import { ParkingActions } from "./parking-actions";
 import { useFormatDistance } from "./use-labels";
@@ -17,6 +23,10 @@ type Props = {
   parkAndRide: ParkAndRideHint | null;
   // The clock the suggestion was made with (corrected by the server's time).
   now: number;
+  // For planning a later arrival: every live garage, and where distances
+  // are measured from. Without them there is no "Arriving:" picker.
+  parkings?: Parking[];
+  origin?: LatLng | null;
   // An extra line at the bottom of the panel (street parking at the
   // destination).
   children?: React.ReactNode;
@@ -30,8 +40,11 @@ export function DestinationAdvice({
   suggestion,
   parkAndRide,
   now,
+  parkings,
+  origin = null,
   children,
 }: Props) {
+  const [arrival, setArrival] = useState<Arrival | null>(null);
   const t = useTranslations("advice");
   const formatDistance = useFormatDistance();
   const walking = place !== null;
@@ -58,7 +71,19 @@ export function DestinationAdvice({
         {place ? t("titleFor", { place }) : t("titleNearYou")}
       </p>
 
-      {suggestion ? (
+      {parkings && origin && now !== 0 ? (
+        <ArrivalPicker now={now} value={arrival} onChange={setArrival} />
+      ) : null}
+
+      {arrival && parkings && origin ? (
+        <PlannedAdvice
+          parkings={parkings}
+          origin={origin}
+          walking={walking}
+          weekday={arrivalWeekday(now, arrival)}
+          hour={arrival.hour}
+        />
+      ) : suggestion ? (
         <>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <div className="min-w-0">
@@ -137,8 +162,10 @@ export function DestinationAdvice({
           >
             {parkAndRide.name}
           </Link>{" "}
-          · {formatDistance(parkAndRide.km)} ·{" "}
-          {parkAndRide.freeSpaces !== null ? (
+          · {formatDistance(parkAndRide.km)}
+          {/* Today's count says nothing about a later arrival. */}
+          {arrival ? null : " · "}
+          {arrival ? null : parkAndRide.freeSpaces !== null ? (
             <span className="text-foreground">
               {t("free", { count: parkAndRide.freeSpaces })}
             </span>

@@ -291,6 +291,23 @@
       "fillingUp": "{name} está más cerca, pero probablemente se llene en unos {minutes} min."
     },
     "usuallyFull": "Un {weekday} normal suele estar lleno hacia las {time}: ve pronto o ten en cuenta el plan B.",
+    "arrival": {
+      "label": "Llegada:",
+      "now": "Ahora",
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "hour": "Hora"
+    },
+    "planned": {
+      "free": "normalmente unas {count, plural, one {# plaza libre} other {# plazas libres}} hacia las {time}",
+      "passed": {
+        "usuallyFull": "{name} está más cerca, pero suele estar lleno hacia las {time}.",
+        "noPattern": "{name} está más cerca, pero aún no hay un patrón para él."
+      },
+      "none": "Ningún parking suele tener sitio de sobra hacia las {time}. Considera un Park & Ride.",
+      "noPattern": "Aún no hay un patrón con el que planificar. Elige «Ahora» para los recuentos en directo.",
+      "source": "Según las mediciones de este sitio: un patrón, no una promesa. Mira el recuento en directo antes de salir."
+    },
     "none": "Ahora mismo ningún aparcamiento con recuento en directo tiene plazas suficientes. Consulta la lista de abajo o elige un Park & Ride.",
     "parkAndRide": "¿Prefieres no entrar al centro en coche? Park & Ride más cercano:",
     "runnerUp": "Plan B si está lleno:",
