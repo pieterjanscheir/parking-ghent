@@ -291,6 +291,23 @@
       "fillingUp": "{name} is closer, but is likely full in about {minutes} min."
     },
     "usuallyFull": "Usually full by {time} on a typical {weekday}: go soon, or keep plan B in mind.",
+    "arrival": {
+      "label": "Arriving:",
+      "now": "Now",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "hour": "Hour"
+    },
+    "planned": {
+      "free": "usually about {count, plural, one {# space} other {# spaces}} free around {time}",
+      "passed": {
+        "usuallyFull": "{name} is closer, but is usually full around {time}.",
+        "noPattern": "{name} is closer, but there is no pattern for it yet."
+      },
+      "none": "No garage usually has comfortable room around {time}. Consider a Park & Ride.",
+      "noPattern": "There is no pattern to plan with yet. Pick “Now” for the live counts.",
+      "source": "From this site's own measurements: a pattern, not a promise. Check the live count before you leave."
+    },
     "none": "No garage with a live count has comfortable space right now. Check the list below or pick a Park & Ride.",
     "parkAndRide": "Rather not drive into the centre? Nearest Park & Ride:",
     "runnerUp": "Plan B if it's full:",
