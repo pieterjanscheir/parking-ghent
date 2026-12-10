@@ -10,11 +10,12 @@ import {
 } from "@/lib/accessible-parking";
 import type { LatLng } from "@/lib/geo";
 import { useCityData } from "@/lib/use-city-data";
+import { cn } from "@/lib/utils";
 
 // "Disabled parking: 14 spaces within 300 m, nearest 60 m away · On the map".
 // Shows nothing while loading, when the lookup fails, or when there are no
 // reserved spaces nearby: it is an extra, not worth an error message.
-export function AccessibleParkingNote({ at }: { at: LatLng }) {
+export function AccessibleParkingNote({ at, className }: { at: LatLng; className?: string }) {
   const t = useTranslations("accessible");
   const json = useCityData(accessibleParkingUrl(at));
   const found = useMemo(() => (json === null ? null : summarizeAccessibleParking(json, at)), [json, at]);
@@ -24,7 +25,7 @@ export function AccessibleParkingNote({ at }: { at: LatLng }) {
     query: `${found.nearest.lat.toFixed(5)},${found.nearest.lng.toFixed(5)}`,
   })}`;
   return (
-    <p className="mt-2 border-t border-primary/15 pt-2 text-xs text-muted-foreground">
+    <p className={cn("text-xs text-muted-foreground", className ?? "mt-2 border-t border-primary/15 pt-2")}>
       <Accessibility className="mr-1 inline size-3.5 align-[-2px]" aria-hidden />
       {t("summary", {
         count: found.spaces,

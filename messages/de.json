@@ -390,6 +390,7 @@
     "none": "außerhalb der Parkzonen der Stadt",
     "rates": "Tarife und Höchstparkdauer",
     "residentZone": "Anwohnerzone {zone} (nur Anwohnerausweise für Zone {zone})",
+    "more": "Mehr Straßenparken in der Nähe: Plätze für Besucher, Behindertenparkplätze, Shop & Go",
     "carFree": "{place} liegt im autofreien Bereich: Mit dem Auto kommen Sie nicht hin. Parken Sie in einem Parkhaus und gehen Sie das letzte Stück zu Fuß."
   },
   "lez": {

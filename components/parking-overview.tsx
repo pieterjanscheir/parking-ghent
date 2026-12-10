@@ -64,13 +64,11 @@ import {
   type ParkingFiltersValue,
 } from "./parking-filters";
 import { AutoRefreshControl } from "./auto-refresh-control";
-import { AccessibleParkingNote } from "./accessible-parking-note";
-import { ShopAndGoNote } from "./shop-and-go-note";
 import { DestinationAdvice } from "./destination-advice";
-import { StreetSpacesNote } from "./street-spaces-note";
 import { DestinationSearch } from "./destination-search";
 import { ExtraParkingCard } from "./extra-parking-card";
 import { ParkedBanner } from "./parked-here";
+import { StreetOptions } from "./street-options";
 import { StreetZoneNote } from "./street-zone-note";
 import { useFormatAge, useParkingLabels } from "./use-labels";
 
@@ -340,9 +338,7 @@ export function ParkingOverview({
               {destination ? (
                 <>
                   <StreetZoneNote place={destination.name} at={destination} />
-                  <StreetSpacesNote at={destination} />
-                  <AccessibleParkingNote at={destination} />
-                  <ShopAndGoNote at={destination} />
+                  <StreetOptions at={destination} />
                 </>
               ) : null}
             </DestinationAdvice>

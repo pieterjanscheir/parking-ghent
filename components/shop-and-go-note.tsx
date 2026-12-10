@@ -11,11 +11,12 @@ import {
   summarizeShopAndGo,
 } from "@/lib/shop-and-go";
 import { useCityData } from "@/lib/use-city-data";
+import { cn } from "@/lib/utils";
 
 // "Quick stop? Shop & Go: free for 30 minutes, 6 spaces within 300 m, nearest
 // about 120 m away (parking disc, 7–19 h) · On the map". Shows nothing while
 // loading, when the lookup fails, or when there are none nearby.
-export function ShopAndGoNote({ at }: { at: LatLng }) {
+export function ShopAndGoNote({ at, className }: { at: LatLng; className?: string }) {
   const t = useTranslations("shopAndGo");
   const json = useCityData(shopAndGoUrl(at));
   const found = useMemo(() => (json === null ? null : summarizeShopAndGo(json, at)), [json, at]);
@@ -25,7 +26,7 @@ export function ShopAndGoNote({ at }: { at: LatLng }) {
     query: `${found.nearest.lat.toFixed(5)},${found.nearest.lng.toFixed(5)}`,
   })}`;
   return (
-    <p className="mt-2 border-t border-primary/15 pt-2 text-xs text-muted-foreground">
+    <p className={cn("text-xs text-muted-foreground", className ?? "mt-2 border-t border-primary/15 pt-2")}>
       <Timer className="mr-1 inline size-3.5 align-[-2px]" aria-hidden />
       {t("summary", {
         minutes: SHOP_AND_GO_MINUTES,

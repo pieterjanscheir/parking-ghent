@@ -390,6 +390,7 @@
     "none": "hors des zones de stationnement de la ville",
     "rates": "Tarifs et durée maximale",
     "residentZone": "zone riverains {zone} (cartes riverains de la zone {zone} uniquement)",
+    "more": "Plus de stationnement en voirie à proximité : places visiteurs, places handicapés, Shop & Go",
     "carFree": "{place} se trouve dans la zone sans voitures : impossible d’y accéder en voiture. Garez-vous dans un parking et terminez à pied."
   },
   "lez": {
