@@ -385,6 +385,7 @@
     },
     "none": "outside the city's street-parking zones",
     "rates": "Rates and time limits",
+    "residentZone": "resident zone {zone} (residents’ permits for zone {zone} only)",
     "carFree": "{place} is in the car-free area: you can't drive there. Park in a garage and walk the last bit."
   },
   "lez": {

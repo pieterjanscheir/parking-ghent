@@ -385,6 +385,7 @@
     },
     "none": "fuera de las zonas de aparcamiento de la ciudad",
     "rates": "Tarifas y tiempo máximo",
+    "residentZone": "zona de residentes {zone} (solo tarjetas de residente de la zona {zone})",
     "carFree": "{place} está en la zona sin coches: no se puede llegar en coche. Aparca en un parking y camina el último tramo."
   },
   "lez": {

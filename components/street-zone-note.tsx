@@ -15,12 +15,19 @@ const DOT: Record<ZoneColor, string> = {
   blue: "bg-sky-400",
 };
 
-type Answer = { key: string; color: ZoneColor | null; url: string; carFree: boolean };
+type Answer = {
+  key: string;
+  color: ZoneColor | null;
+  url: string;
+  carFree: boolean;
+  residentZone: number | null;
+};
 
 function readAnswer(key: string, json: unknown): Answer {
   const body = json as {
     zone?: { color?: unknown; url?: unknown } | null;
     carFree?: unknown;
+    residentZone?: unknown;
   } | null;
   const zone = body?.zone;
   const color = ZONE_COLORS.find((c) => c === zone?.color) ?? null;
@@ -28,7 +35,11 @@ function readAnswer(key: string, json: unknown): Answer {
     typeof zone?.url === "string" && zone.url.startsWith("https://stad.gent/")
       ? zone.url
       : STREET_RATES_URL;
-  return { key, color, url, carFree: body?.carFree === true };
+  const residentZone =
+    typeof body?.residentZone === "number" && Number.isInteger(body.residentZone)
+      ? body.residentZone
+      : null;
+  return { key, color, url, carFree: body?.carFree === true, residentZone };
 }
 
 // "Street parking at Gravensteen: red zone (paid)" — which of the city's
@@ -39,6 +50,9 @@ function readAnswer(key: string, json: unknown): Answer {
 // When the destination is in the car-free area, a warning goes above it:
 // the visitor can't drive there and has to park and walk. Not for a spot
 // with a `label` (where they parked): they are already there.
+//
+// Then the resident zone, for Ghent residents: their residents' permit only
+// counts in the zone they live in.
 //
 // `label` replaces the "Street parking at …:" lead-in, for a spot that has
 // no name (where the visitor parked).
@@ -97,6 +111,9 @@ export function StreetZoneNote({
             <ExternalLink className="size-3" aria-hidden />
           </a>
         </>
+      ) : null}
+      {answer.residentZone !== null ? (
+        <> · {t("residentZone", { zone: answer.residentZone })}</>
       ) : null}
     </p>
   );
