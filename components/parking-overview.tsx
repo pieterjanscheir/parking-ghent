@@ -334,6 +334,7 @@ export function ParkingOverview({
               destination={destination}
               suggestion={advice.suggestion}
               parkAndRide={advice.parkAndRide}
+              now={now}
             >
               {destination ? (
                 <>
