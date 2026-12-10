@@ -370,6 +370,7 @@
   "streetSpaces": {
     "some": "Straßenparken für Besucher: {count, plural, one {etwa # Platz} other {etwa # Plätze}} im Umkreis von {radius} m.",
     "free": "{count, plural, one {Einer davon ist kostenlos.} other {# davon sind kostenlos.}}",
+    "disc": "{count, plural, one {Einer davon ist mit Parkscheibe kostenlos (blaue Zone).} other {# davon sind mit Parkscheibe kostenlos (blaue Zone).}}",
     "noLiveCount": "Keine Live-Zählung, sie können also alle belegt sein.",
     "none": "Kein Straßenparken für Besucher im Umkreis von {radius} m: Nehmen Sie ein Parkhaus."
   },

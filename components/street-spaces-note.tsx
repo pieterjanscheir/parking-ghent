@@ -26,7 +26,8 @@ export function StreetSpacesNote({ at }: { at: LatLng }) {
       ) : (
         <>
           {t("some", { count: spaces.total, radius: STREET_SPACES_RADIUS_M })}
-          {spaces.free > 0 ? <> {t("free", { count: spaces.free })}</> : null}{" "}
+          {spaces.free > 0 ? <> {t("free", { count: spaces.free })}</> : null}
+          {spaces.disc > 0 ? <> {t("disc", { count: spaces.disc })}</> : null}{" "}
           {t("noLiveCount")}
         </>
       )}

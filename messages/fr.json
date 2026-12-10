@@ -370,6 +370,7 @@
   "streetSpaces": {
     "some": "Stationnement en voirie pour les visiteurs : {count, plural, one {environ # place} other {environ # places}} dans un rayon de {radius} m.",
     "free": "{count, plural, one {L’une d’elles est gratuite.} other {# d’entre elles sont gratuites.}}",
+    "disc": "{count, plural, one {L’une d’elles est gratuite avec un disque de stationnement (zone bleue).} other {# d’entre elles sont gratuites avec un disque de stationnement (zone bleue).}}",
     "noLiveCount": "Pas de comptage en direct : elles peuvent toutes être prises.",
     "none": "Pas de stationnement en voirie pour les visiteurs dans un rayon de {radius} m : prenez un parking."
   },

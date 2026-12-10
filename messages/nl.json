@@ -370,6 +370,7 @@
   "streetSpaces": {
     "some": "Straatparkeren voor bezoekers: {count, plural, one {ongeveer # plaats} other {ongeveer # plaatsen}} binnen {radius} m.",
     "free": "{count, plural, one {Eén ervan is gratis.} other {# ervan zijn gratis.}}",
+    "disc": "{count, plural, one {Eén ervan is gratis met een parkeerschijf (blauwe zone).} other {# ervan zijn gratis met een parkeerschijf (blauwe zone).}}",
     "noLiveCount": "Er is geen live telling, dus ze kunnen allemaal bezet zijn.",
     "none": "Geen straatparkeren voor bezoekers binnen {radius} m: neem een garage."
   },

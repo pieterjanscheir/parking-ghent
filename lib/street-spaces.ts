@@ -19,12 +19,15 @@ export const STREET_SPACES_RADIUS_M = 300;
 // car sharing, deliveries, …).
 const FOR_VISITORS = ["0", "1", "2", "3", "4", "5"];
 const FREE = "5";
+const DISC = "0";
 
 export type StreetSpaces = {
   // Spaces a visitor may use, paid or free.
   total: number;
   // Of those, free of charge (no zone, no disc).
   free: number;
+  // Of those, free with a parking disc for a limited time (blue zone).
+  disc: number;
 };
 
 export function streetSpacesUrl(point: LatLng): string {
@@ -47,6 +50,7 @@ export function summarizeStreetSpaces(json: unknown): StreetSpaces | null {
   if (!Array.isArray(results)) return null;
   let total = 0;
   let free = 0;
+  let disc = 0;
   for (const row of results as Record<string, unknown>[]) {
     if (typeof row !== "object" || row === null) continue;
     const regime = String(row.pregime ?? "");
@@ -55,6 +59,7 @@ export function summarizeStreetSpaces(json: unknown): StreetSpaces | null {
     if (!Number.isFinite(spaces) || spaces <= 0) continue;
     total += Math.round(spaces);
     if (regime === FREE) free += Math.round(spaces);
+    if (regime === DISC) disc += Math.round(spaces);
   }
-  return { total, free };
+  return { total, free, disc };
 }

@@ -368,8 +368,9 @@
     "onMap": "Las obras en la ruta aparecen en rojo."
   },
   "streetSpaces": {
-    "some": "Aparcamiento en la calle para visitantes: {count, plural, one {unas # plaza} other {unas # plazas}} a menos de {radius} m.",
+    "some": "Aparcamiento en la calle para visitantes: {count, plural, one {aproximadamente # plaza} other {unas # plazas}} a menos de {radius} m.",
     "free": "{count, plural, one {Una de ellas es gratuita.} other {# de ellas son gratuitas.}}",
+    "disc": "{count, plural, one {Una de ellas es gratuita con disco de estacionamiento (zona azul).} other {# de ellas son gratuitas con disco de estacionamiento (zona azul).}}",
     "noLiveCount": "Sin recuento en directo, así que pueden estar todas ocupadas.",
     "none": "No hay aparcamiento en la calle para visitantes a menos de {radius} m: usa un parking."
   },

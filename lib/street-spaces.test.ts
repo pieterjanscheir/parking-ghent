@@ -16,15 +16,16 @@ describe("streetSpacesUrl", () => {
 });
 
 describe("summarizeStreetSpaces", () => {
-  it("adds up paid and free spaces and keeps the free ones apart", () => {
+  it("adds up paid, free and blue-zone spaces and keeps the free and disc ones apart", () => {
     const json = {
       results: [
         { pregime: "2", spaces: 226 },
         { pregime: "3", spaces: 176 },
         { pregime: "5", spaces: 40 },
+        { pregime: "0", spaces: 96 },
       ],
     };
-    expect(summarizeStreetSpaces(json)).toEqual({ total: 442, free: 40 });
+    expect(summarizeStreetSpaces(json)).toEqual({ total: 538, free: 40, disc: 96 });
   });
 
   it("leaves out regimes that aren't for visitors and rows it can't read", () => {
@@ -37,11 +38,11 @@ describe("summarizeStreetSpaces", () => {
         null,
       ],
     };
-    expect(summarizeStreetSpaces(json)).toEqual({ total: 20, free: 0 });
+    expect(summarizeStreetSpaces(json)).toEqual({ total: 20, free: 0, disc: 0 });
   });
 
   it("answers zero for a place without street parking, null for a broken answer", () => {
-    expect(summarizeStreetSpaces({ results: [] })).toEqual({ total: 0, free: 0 });
+    expect(summarizeStreetSpaces({ results: [] })).toEqual({ total: 0, free: 0, disc: 0 });
     expect(summarizeStreetSpaces(null)).toBeNull();
     expect(summarizeStreetSpaces({ error_code: "ODSQLError" })).toBeNull();
   });
