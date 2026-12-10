@@ -174,3 +174,28 @@ export function quietAndBusy(hours: Typical[]): { quietest: Typical; busiest: Ty
   }
   return quietest.free === busiest.free ? null : { quietest, busiest };
 }
+
+// A garage that has room now but usually runs out of it later today: "usually
+// full by 11:00". Looks at the next `withinHours` hours of today in Ghent and
+// returns the first one whose usual count is below `below` free spaces,
+// counting only hours seen on at least `minDays` days. null when there is no
+// such hour, or when this very hour usually is already that tight: the live
+// count says there is room, so today isn't a typical day and the pattern
+// shouldn't argue with it.
+export function usuallyFullBy(
+  profile: Profile | null,
+  garageId: string,
+  now: number,
+  { below, minDays = 2, withinHours = 4 }: { below: number; minDays?: number; withinHours?: number },
+): Typical | null {
+  if (!profile?.garages[garageId]) return null;
+  const { weekday, hour } = ghentHour(now);
+  const thisHour = typicalAt(profile, garageId, weekday, hour);
+  if (thisHour && thisHour.days >= minDays && thisHour.free < below) return null;
+  const last = Math.min(HOURS - 1, hour + withinHours);
+  for (let next = hour + 1; next <= last; next++) {
+    const typical = typicalAt(profile, garageId, weekday, next);
+    if (typical && typical.days >= minDays && typical.free < below) return typical;
+  }
+  return null;
+}

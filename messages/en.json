@@ -290,6 +290,7 @@
       "almostFull": "{name} is closer, but has only {count, plural, one {# space} other {# spaces}} left.",
       "fillingUp": "{name} is closer, but is likely full in about {minutes} min."
     },
+    "usuallyFull": "Usually full by {time} on a typical {weekday}: go soon, or keep plan B in mind.",
     "none": "No garage with a live count has comfortable space right now. Check the list below or pick a Park & Ride.",
     "parkAndRide": "Rather not drive into the centre? Nearest Park & Ride:",
     "runnerUp": "Plan B if it's full:",

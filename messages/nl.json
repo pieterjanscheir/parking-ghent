@@ -290,6 +290,7 @@
       "almostFull": "{name} ligt dichter, maar heeft nog maar {count, plural, one {# plaats} other {# plaatsen}} vrij.",
       "fillingUp": "{name} ligt dichter, maar is wellicht volzet binnen ongeveer {minutes} min."
     },
+    "usuallyFull": "Op een gewone {weekday} meestal vol rond {time}: ga snel, of hou plan B in gedachten.",
     "none": "Geen enkele garage met een live telling heeft nu comfortabel plaats. Bekijk de lijst hieronder of kies een Park & Ride.",
     "parkAndRide": "Liever niet tot in het centrum rijden? Dichtste Park & Ride:",
     "runnerUp": "Plan B als ze vol is:",

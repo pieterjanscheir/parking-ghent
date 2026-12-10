@@ -5,6 +5,7 @@ import type { LatLng } from "@/lib/geo";
 import type { ParkAndRideHint, Suggestion } from "@/lib/recommend";
 import { ParkingActions } from "./parking-actions";
 import { useFormatDistance } from "./use-labels";
+import { UsuallyFullNote } from "./usually-full-note";
 
 type Props = {
   // Where the distances are measured from: the destination's name, or null
@@ -14,6 +15,8 @@ type Props = {
   destination?: LatLng | null;
   suggestion: Suggestion | null;
   parkAndRide: ParkAndRideHint | null;
+  // The clock the suggestion was made with (corrected by the server's time).
+  now: number;
   // An extra line at the bottom of the panel (street parking at the
   // destination).
   children?: React.ReactNode;
@@ -26,6 +29,7 @@ export function DestinationAdvice({
   destination = null,
   suggestion,
   parkAndRide,
+  now,
   children,
 }: Props) {
   const t = useTranslations("advice");
@@ -88,6 +92,7 @@ export function DestinationAdvice({
                   : t(`passed.${passed.reason}`, { name: passed.parking.name })
               : t("nearestToo")}
           </p>
+          <UsuallyFullNote garageId={suggestion.best.id} now={now} />
           {walkUrl && place ? (
             <p className="mt-2">
               <a
