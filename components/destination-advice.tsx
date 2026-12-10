@@ -46,8 +46,10 @@ export function DestinationAdvice({
   children,
 }: Props) {
   const [chosen, setChosen] = useState<Arrival | null>(null);
-  // Once the chosen hour has come (or the clock isn't known yet), the live
-  // advice is the answer again, and the picker shows "Now".
+  // Once the chosen hour has come, the live advice is the answer again and
+  // the picker shows "Now". The choice is dropped for good, so a clock that
+  // is set back a little can't bring an expired plan back.
+  if (chosen && now !== 0 && !isAhead(now, chosen)) setChosen(null);
   const arrival = chosen && now !== 0 && isAhead(now, chosen) ? chosen : null;
   const t = useTranslations("advice");
   const formatDistance = useFormatDistance();
