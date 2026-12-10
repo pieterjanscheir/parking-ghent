@@ -49,3 +49,17 @@ export function suggestGarageAt(
   }
   return best ? { best, passedOver, runnerUp: null } : null;
 }
+
+// Whether the pattern knows any garage at that hour well enough to say
+// something: without that, "no garage usually has room" would be a guess.
+export function hasPatternAt(
+  parkings: Parking[],
+  profile: Profile | null,
+  weekday: number,
+  hour: number,
+): boolean {
+  return parkings.some((parking) => {
+    const typical = typicalAt(profile, parking.id, weekday, hour);
+    return typical !== null && typical.days >= PLAN_MIN_DAYS;
+  });
+}

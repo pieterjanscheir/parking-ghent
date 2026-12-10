@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SLOT_COUNT, slotOf, type Profile } from "./history-profile";
 import type { Parking } from "./parkings.schema";
-import { suggestGarageAt } from "./plan-ahead";
+import { hasPatternAt, suggestGarageAt } from "./plan-ahead";
 
 const SAT = 5;
 const ORIGIN = { lat: 51.0527, lng: 3.7215 };
@@ -47,5 +47,14 @@ describe("suggestGarageAt", () => {
   it("is null when no garage usually has room, or there is no pattern", () => {
     expect(suggestGarageAt([NEAR, MID], ORIGIN, profile({ near: [0, 3], mid: [5, 3] }), SAT, 14)).toBeNull();
     expect(suggestGarageAt([NEAR, MID], ORIGIN, null, SAT, 14)).toBeNull();
+  });
+});
+
+describe("hasPatternAt", () => {
+  it("tells a measured full hour from an unmeasured one", () => {
+    expect(hasPatternAt([NEAR], profile({ near: [3, 3] }), SAT, 14)).toBe(true);
+    expect(hasPatternAt([NEAR], profile({ near: [3, 1] }), SAT, 14)).toBe(false);
+    expect(hasPatternAt([NEAR], profile({}), SAT, 14)).toBe(false);
+    expect(hasPatternAt([NEAR], null, SAT, 14)).toBe(false);
   });
 });

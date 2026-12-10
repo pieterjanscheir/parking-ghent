@@ -2,30 +2,12 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { ghentHour } from "@/lib/history-profile";
-
-// When the visitor plans to arrive: now (the live counts), or an hour later
-// today or on one of the next days (the weekly pattern).
-export type Arrival = { dayOffset: number; hour: number };
-
-const DAY_MS = 24 * 60 * 60_000;
-const DAYS_AHEAD = 6;
-export const FIRST_HOUR = 7;
-export const LAST_HOUR = 22;
+import { arrivalDays, daysBetween, hoursOn, noonOf, type Arrival } from "@/lib/arrival";
 
 const clock = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
 
-// Where an arrival falls in the week, by the clocks in Ghent.
-export function arrivalWeekday(now: number, arrival: Arrival): number {
-  return ghentHour(now + arrival.dayOffset * DAY_MS).weekday;
-}
-
-function hoursFor(now: number, dayOffset: number): number[] {
-  const first = dayOffset === 0 ? Math.max(FIRST_HOUR, ghentHour(now).hour + 1) : FIRST_HOUR;
-  const hours: number[] = [];
-  for (let hour = first; hour <= LAST_HOUR; hour++) hours.push(hour);
-  return hours;
-}
-
+// "Arriving: now / today / tomorrow / Saturday … at 10:00". Now means the
+// live counts; a later hour asks the weekly pattern.
 export function ArrivalPicker({
   now,
   value,
@@ -37,23 +19,19 @@ export function ArrivalPicker({
 }) {
   const t = useTranslations("advice");
   const locale = useLocale();
-  const weekdayName = (offset: number) =>
-    new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "Europe/Brussels" }).format(
-      now + offset * DAY_MS,
-    );
-  const dayLabel = (offset: number) =>
-    offset === 0 ? t("arrival.today") : offset === 1 ? t("arrival.tomorrow") : weekdayName(offset);
-  // Today only while there is an hour left to plan for.
-  const days = Array.from({ length: DAYS_AHEAD + 1 }, (_, offset) => offset).filter(
-    (offset) => hoursFor(now, offset).length > 0,
-  );
+  const today = ghentHour(now).date;
+  const dayLabel = (date: string) => {
+    const offset = daysBetween(today, date);
+    if (offset === 0) return t("arrival.today");
+    if (offset === 1) return t("arrival.tomorrow");
+    return new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(noonOf(date));
+  };
 
   const pickDay = (raw: string) => {
     if (raw === "now") return onChange(null);
-    const dayOffset = Number(raw);
-    const hours = hoursFor(now, dayOffset);
+    const hours = hoursOn(now, raw);
     const keep = value && hours.includes(value.hour) ? value.hour : null;
-    onChange({ dayOffset, hour: keep ?? (dayOffset === 0 ? hours[0] : 10) });
+    onChange({ date: raw, hour: keep ?? (raw === today ? hours[0] : 10) });
   };
 
   const select =
@@ -64,13 +42,13 @@ export function ArrivalPicker({
       <select
         id="arrival-day"
         className={select}
-        value={value ? String(value.dayOffset) : "now"}
+        value={value ? value.date : "now"}
         onChange={(event) => pickDay(event.target.value)}
       >
         <option value="now">{t("arrival.now")}</option>
-        {days.map((offset) => (
-          <option key={offset} value={offset}>
-            {dayLabel(offset)}
+        {arrivalDays(now).map((date) => (
+          <option key={date} value={date}>
+            {dayLabel(date)}
           </option>
         ))}
       </select>
@@ -81,7 +59,7 @@ export function ArrivalPicker({
           value={value.hour}
           onChange={(event) => onChange({ ...value, hour: Number(event.target.value) })}
         >
-          {hoursFor(now, value.dayOffset).map((hour) => (
+          {hoursOn(now, value.date).map((hour) => (
             <option key={hour} value={hour}>
               {clock(hour)}
             </option>

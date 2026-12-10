@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { LatLng } from "@/lib/geo";
 import type { Parking } from "@/lib/parkings.schema";
-import { ArrivalPicker, arrivalWeekday, type Arrival } from "./arrival-picker";
+import { isAhead, weekdayOf, type Arrival } from "@/lib/arrival";
+import { ArrivalPicker } from "./arrival-picker";
 import { PlannedAdvice } from "./planned-advice";
 import type { ParkAndRideHint, Suggestion } from "@/lib/recommend";
 import { ParkingActions } from "./parking-actions";
@@ -44,7 +45,10 @@ export function DestinationAdvice({
   origin = null,
   children,
 }: Props) {
-  const [arrival, setArrival] = useState<Arrival | null>(null);
+  const [chosen, setChosen] = useState<Arrival | null>(null);
+  // Once the chosen hour has come (or the clock isn't known yet), the live
+  // advice is the answer again, and the picker shows "Now".
+  const arrival = chosen && now !== 0 && isAhead(now, chosen) ? chosen : null;
   const t = useTranslations("advice");
   const formatDistance = useFormatDistance();
   const walking = place !== null;
@@ -72,7 +76,7 @@ export function DestinationAdvice({
       </p>
 
       {parkings && origin && now !== 0 ? (
-        <ArrivalPicker now={now} value={arrival} onChange={setArrival} />
+        <ArrivalPicker now={now} value={arrival} onChange={setChosen} />
       ) : null}
 
       {arrival && parkings && origin ? (
@@ -80,7 +84,7 @@ export function DestinationAdvice({
           parkings={parkings}
           origin={origin}
           walking={walking}
-          weekday={arrivalWeekday(now, arrival)}
+          weekday={weekdayOf(arrival.date)}
           hour={arrival.hour}
         />
       ) : suggestion ? (

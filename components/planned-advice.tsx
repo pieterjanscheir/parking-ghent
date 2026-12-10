@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { LatLng } from "@/lib/geo";
 import type { Parking } from "@/lib/parkings.schema";
-import { suggestGarageAt } from "@/lib/plan-ahead";
+import { hasPatternAt, suggestGarageAt } from "@/lib/plan-ahead";
 import { useTypicalProfile } from "@/lib/use-typical-profile";
 import { useFormatDistance } from "./use-labels";
 
@@ -35,7 +35,9 @@ export function PlannedAdvice({
   if (!plan) {
     return (
       <p className="mt-2 text-sm text-muted-foreground">
-        {profile ? t("planned.none", { time }) : t("planned.noPattern")}
+        {hasPatternAt(parkings, profile, weekday, hour)
+          ? t("planned.none", { time })
+          : t("planned.noPattern")}
       </p>
     );
   }
