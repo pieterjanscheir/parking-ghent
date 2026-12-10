@@ -361,6 +361,12 @@
     "summary": "Behindertenparkplätze: {count, plural, one {# Platz} other {# Plätze}} im Umkreis von {radius} m, der nächste etwa {metres} m entfernt",
     "onMap": "Auf der Karte"
   },
+  "closures": {
+    "title": "Baustellen auf der Zufahrt:",
+    "summary": "{count, plural, one {eine Sperrung auf der empfohlenen Route, bis {until}.} other {# Sperrungen auf der empfohlenen Route; die letzte endet am {until}.}}",
+    "partly": "{count, plural, one {Die Straße bleibt teilweise befahrbar.} other {Die Straßen bleiben teilweise befahrbar.}}",
+    "onMap": "Baustellen auf der Route sind rot markiert."
+  },
   "street": {
     "label": "Parken an der Straße bei {place}:",
     "zones": {

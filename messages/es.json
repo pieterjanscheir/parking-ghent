@@ -361,6 +361,12 @@
     "summary": "Plazas para personas con discapacidad: {count, plural, one {# plaza} other {# plazas}} a menos de {radius} m, la más cercana a unos {metres} m",
     "onMap": "En el mapa"
   },
+  "closures": {
+    "title": "Obras en el acceso:",
+    "summary": "{count, plural, one {un corte en la ruta recomendada, hasta el {until}.} other {# cortes en la ruta recomendada; el último termina el {until}.}}",
+    "partly": "{count, plural, one {La calle sigue parcialmente abierta.} other {Las calles siguen parcialmente abiertas.}}",
+    "onMap": "Las obras en la ruta aparecen en rojo."
+  },
   "street": {
     "label": "Aparcar en la calle en {place}:",
     "zones": {

@@ -16,6 +16,7 @@ import {
 // The app's accent blue, at a lightness that reads on the light map and on
 // the darkened one.
 const ROUTE_STYLE = { color: "oklch(0.62 0.19 262)", weight: 4, opacity: 0.85 } as const;
+const CLOSED_STYLE = { color: "oklch(0.63 0.24 25)", weight: 6, opacity: 0.95, dashArray: "6 6" } as const;
 
 function MapSetup({ routes, position }: { routes: RouteLine[]; position: [number, number] }) {
   const map = useMap();
@@ -49,6 +50,7 @@ export default function ParkingLocationLeaflet({
   closedLabel,
   label,
   routes,
+  closedLines = [],
 }: {
   // A live garage, or a car park without a count ("P" / "P+R" on the pin).
   marker: Parking | { name: string; parkAndRide: boolean };
@@ -57,6 +59,8 @@ export default function ParkingLocationLeaflet({
   label: string;
   // The city's recommended streets between the ring road and this garage.
   routes: RouteLine[];
+  // Stretches closed by road works, drawn over the routes.
+  closedLines?: RouteLine[];
 }) {
   const icon = useMemo(
     () =>
@@ -84,6 +88,14 @@ export default function ParkingLocationLeaflet({
         <MapSetup routes={routes} position={position} />
         {routes.map((line, index) => (
           <Polyline key={index} positions={line} pathOptions={ROUTE_STYLE} interactive={false} />
+        ))}
+        {closedLines.map((line, index) => (
+          <Polyline
+            key={`closed-${index}`}
+            positions={line}
+            pathOptions={CLOSED_STYLE}
+            interactive={false}
+          />
         ))}
         {/* A label, not a control: `keyboard={false}` keeps it out of the tab
             order (by default Leaflet makes every marker a focusable button,

@@ -3,7 +3,9 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { RouteLine } from "@/lib/approach-routes";
 import type { DirectoryEntry } from "@/lib/directory";
+import type { ClosureSummary } from "@/lib/road-closures";
 import { Button } from "@/components/ui/button";
+import { ClosuresNote } from "./closures-note";
 import { FacilityBadges } from "./facility-badges";
 import { OnwardTravel } from "./onward-travel";
 import { ParkedHere } from "./parked-here";
@@ -17,9 +19,12 @@ import { MetaBadge } from "./parking-status-badge";
 export function ExtraParkingDetail({
   entry,
   routes = [],
+  closures = null,
 }: {
   entry: DirectoryEntry;
   routes?: RouteLine[];
+  // Road works on those routes right now.
+  closures?: ClosureSummary | null;
 }) {
   const t = useTranslations("extras");
   const tCommon = useTranslations("common");
@@ -104,10 +109,12 @@ export function ExtraParkingDetail({
         ) : null}
       </div>
 
+      {closures ? <ClosuresNote {...closures} /> : null}
       <ParkingLocationMap
         parking={{ name: entry.name, lat: entry.lat, lng: entry.lng }}
         plainMarker={{ parkAndRide: entry.parkAndRide }}
         routes={routes}
+        closedLines={closures?.lines ?? []}
       />
     </div>
   );

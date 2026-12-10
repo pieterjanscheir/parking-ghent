@@ -361,6 +361,12 @@
     "summary": "Parkeerplaatsen voor personen met een handicap: {count, plural, one {# plaats} other {# plaatsen}} binnen {radius} m, dichtste op ongeveer {metres} m",
     "onMap": "Op de kaart"
   },
+  "closures": {
+    "title": "Wegenwerken op de route:",
+    "summary": "{count, plural, one {een afsluiting op de aanbevolen route, tot {until}.} other {# afsluitingen op de aanbevolen route; de laatste loopt tot {until}.}}",
+    "partly": "{count, plural, one {De straat blijft deels open.} other {De straten blijven deels open.}}",
+    "onMap": "Wegenwerken op de route staan in het rood."
+  },
   "street": {
     "label": "Parkeren op straat bij {place}:",
     "zones": {
