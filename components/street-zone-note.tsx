@@ -19,7 +19,8 @@ type Answer = {
   key: string;
   color: ZoneColor | null;
   url: string;
-  carFree: boolean;
+  // null when the car-free check was unavailable.
+  carFree: boolean | null;
   residentZone: number | null;
 };
 
@@ -39,7 +40,28 @@ function readAnswer(key: string, json: unknown): Answer {
     typeof body?.residentZone === "number" && Number.isInteger(body.residentZone)
       ? body.residentZone
       : null;
-  return { key, color, url, carFree: body?.carFree === true, residentZone };
+  return { key, color, url, carFree: typeof body?.carFree === "boolean" ? body.carFree : null, residentZone };
+}
+
+// The street-parking zone at a spot, from /api/street-zone. null while
+// loading, and when it can't be fetched.
+export function useStreetZone(at: LatLng): Answer | null {
+  const key = formatLatLng(at);
+  const [answer, setAnswer] = useState<Answer | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`/api/street-zone?at=${encodeURIComponent(key)}`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((json: unknown) => setAnswer(readAnswer(key, json)))
+      .catch(() => {
+        /* aborted, offline or unavailable: stay silent */
+      });
+    return () => controller.abort();
+  }, [key]);
+
+  // An answer for an earlier destination doesn't apply to this one.
+  return answer && answer.key === key ? answer : null;
 }
 
 // "Street parking at Gravensteen: red zone (paid)" — which of the city's
@@ -68,22 +90,8 @@ export function StreetZoneNote({
   className?: string;
 }) {
   const t = useTranslations("street");
-  const key = formatLatLng(at);
-  const [answer, setAnswer] = useState<Answer | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`/api/street-zone?at=${encodeURIComponent(key)}`, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-      .then((json: unknown) => setAnswer(readAnswer(key, json)))
-      .catch(() => {
-        /* aborted, offline or unavailable: stay silent */
-      });
-    return () => controller.abort();
-  }, [key]);
-
-  // An answer for an earlier destination doesn't apply to this one.
-  if (!answer || answer.key !== key) return null;
+  const answer = useStreetZone(at);
+  if (!answer) return null;
   const note = (
     <p
       className={cn(
@@ -117,7 +125,7 @@ export function StreetZoneNote({
       ) : null}
     </p>
   );
-  if (!answer.carFree || label) return note;
+  if (answer.carFree !== true || label) return note;
   return (
     <>
       <p className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-xs text-foreground">

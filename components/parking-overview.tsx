@@ -68,6 +68,7 @@ import { DestinationAdvice } from "./destination-advice";
 import { DestinationSearch } from "./destination-search";
 import { ExtraParkingCard } from "./extra-parking-card";
 import { ParkedBanner } from "./parked-here";
+import { StreetFirstAdvice } from "./street-first-advice";
 import { StreetOptions } from "./street-options";
 import { StreetZoneNote } from "./street-zone-note";
 import { useFormatAge, useParkingLabels } from "./use-labels";
@@ -328,9 +329,10 @@ export function ParkingOverview({
               {tDestination("sortedNote", { place: destination.name })}
             </p>
           ) : null}
-          {advice ? (
-            <DestinationAdvice
-              place={destination?.name ?? null}
+          {advice && destination ? (
+            <StreetFirstAdvice
+              at={destination}
+              place={destination.name}
               destination={destination}
               suggestion={advice.suggestion}
               parkAndRide={advice.parkAndRide}
@@ -338,13 +340,18 @@ export function ParkingOverview({
               parkings={parkings}
               origin={origin}
             >
-              {destination ? (
-                <>
-                  <StreetZoneNote place={destination.name} at={destination} />
-                  <StreetOptions at={destination} />
-                </>
-              ) : null}
-            </DestinationAdvice>
+              <StreetZoneNote place={destination.name} at={destination} />
+              <StreetOptions at={destination} />
+            </StreetFirstAdvice>
+          ) : advice ? (
+            <DestinationAdvice
+              place={null}
+              suggestion={advice.suggestion}
+              parkAndRide={advice.parkAndRide}
+              now={now}
+              parkings={parkings}
+              origin={origin}
+            />
           ) : null}
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
