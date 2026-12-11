@@ -26,10 +26,11 @@ export function streetFirst({
   spaces: StreetSpaces | null;
   // The suggested garage's distance, or null when there is none.
   garageKm: number | null;
-  // The destination is in the car-free area: you can't drive there.
-  carFree: boolean;
+  // The destination is in the car-free area: you can't drive there. null
+  // while unknown: then never the street, it might be car-free.
+  carFree: boolean | null;
 }): StreetFirstReason | null {
-  if (carFree || !spaces || spaces.total === 0) return null;
+  if (carFree !== false || !spaces || spaces.total === 0) return null;
   if (spaces.free + spaces.disc > 0) return "free";
   if (garageKm === null) return "noGarage";
   if (garageKm > LONG_WALK_KM) return "far";

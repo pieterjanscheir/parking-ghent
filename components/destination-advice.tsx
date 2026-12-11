@@ -59,6 +59,9 @@ export function DestinationAdvice({
   if (chosen && now !== 0 && !isAhead(now, chosen)) setChosen(null);
   const arrival = chosen && now !== 0 && isAhead(now, chosen) ? chosen : null;
   const t = useTranslations("advice");
+  // The street advice weighs today's live garage counts: it says nothing
+  // about a later arrival, so the plan for that hour stands on its own.
+  const streetNow = arrival ? null : street;
   const formatDistance = useFormatDistance();
   const walking = place !== null;
   const passed = suggestion?.passedOver ?? null;
@@ -88,26 +91,26 @@ export function DestinationAdvice({
         <ArrivalPicker now={now} value={arrival} onChange={setChosen} />
       ) : null}
 
-      {street ? (
+      {streetNow ? (
         <div className="mt-2">
           <p className="inline-flex items-center gap-1.5 font-heading text-xl font-bold tracking-tight">
             <ParkingCircle className="size-5 text-primary" aria-hidden />
             {t("street.title")}
           </p>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            {t(`street.${street.reason}`, {
-              count: street.reason === "free"
-                ? street.spaces.free + street.spaces.disc
-                : street.spaces.total,
+            {t(`street.${streetNow.reason}`, {
+              count: streetNow.reason === "free"
+                ? streetNow.spaces.free + streetNow.spaces.disc
+                : streetNow.spaces.total,
               radius: STREET_SPACES_RADIUS_M,
               minutes: suggestion ? walkingMinutes(suggestion.bestKm) : 0,
             })}{" "}
-            {street.reason === "free" && street.spaces.disc > 0 && street.spaces.free === 0
-              ? `${t("street.disc")} `
+            {streetNow.reason === "free" && streetNow.spaces.disc > 0
+              ? `${t("street.disc", { count: streetNow.spaces.disc })} `
               : null}
             {t("street.noLiveCount")}
           </p>
-          {suggestion || arrival ? (
+          {suggestion ? (
             <p className="mt-3 border-t border-primary/15 pt-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
               {t("street.fallback")}
             </p>
@@ -131,7 +134,7 @@ export function DestinationAdvice({
                 href={`/parkings/${encodeURIComponent(suggestion.best.id)}`}
                 className={cn(
                   "font-heading font-bold tracking-tight underline-offset-4 hover:underline",
-                  street ? "text-base" : "text-xl",
+                  streetNow ? "text-base" : "text-xl",
                 )}
               >
                 {suggestion.best.name}
@@ -177,7 +180,7 @@ export function DestinationAdvice({
             </p>
           ) : null}
           {/* With the street first, the garage already is plan B. */}
-          {suggestion.runnerUp && !street ? (
+          {suggestion.runnerUp && !streetNow ? (
             <p className="mt-2 border-t border-primary/15 pt-2 text-xs text-muted-foreground">
               {t("runnerUp")}{" "}
               <Link
@@ -193,7 +196,7 @@ export function DestinationAdvice({
             </p>
           ) : null}
         </>
-      ) : street ? null : (
+      ) : streetNow ? null : (
         <p className="mt-2 text-sm text-muted-foreground">{t("none")}</p>
       )}
 

@@ -318,9 +318,9 @@
     "street": {
       "title": "Garez-vous dans la rue",
       "free": "{count, plural, one {Environ # place gratuite} other {Environ # places gratuites}} à moins de {radius} m.",
-      "far": "{count, plural, one {Environ # place payante} other {Environ # places payantes}} à moins de {radius} m, alors que le parking le plus proche avec de la place est à {minutes} min à pied.",
+      "far": "{count, plural, one {Environ # place payante} other {Environ # places payantes}} à moins de {radius} m, alors que le parking conseillé est à {minutes} min à pied.",
       "noGarage": "{count, plural, one {Environ # place payante} other {Environ # places payantes}} à moins de {radius} m, et aucun parking n'a assez de place pour l'instant.",
-      "disc": "Utilisez un disque de stationnement (zone bleue).",
+      "disc": "{count, plural, one {L'une d'elles demande un disque de stationnement (zone bleue).} other {# d'entre elles demandent un disque de stationnement (zone bleue).}}",
       "noLiveCount": "Pas de comptage en direct : gardez un parking en tête.",
       "fallback": "Si la rue est pleine"
     }

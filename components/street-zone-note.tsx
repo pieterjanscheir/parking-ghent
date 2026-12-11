@@ -19,7 +19,8 @@ type Answer = {
   key: string;
   color: ZoneColor | null;
   url: string;
-  carFree: boolean;
+  // null when the car-free check was unavailable.
+  carFree: boolean | null;
   residentZone: number | null;
 };
 
@@ -39,7 +40,7 @@ function readAnswer(key: string, json: unknown): Answer {
     typeof body?.residentZone === "number" && Number.isInteger(body.residentZone)
       ? body.residentZone
       : null;
-  return { key, color, url, carFree: body?.carFree === true, residentZone };
+  return { key, color, url, carFree: typeof body?.carFree === "boolean" ? body.carFree : null, residentZone };
 }
 
 // The street-parking zone at a spot, from /api/street-zone. null while
@@ -124,7 +125,7 @@ export function StreetZoneNote({
       ) : null}
     </p>
   );
-  if (!answer.carFree || label) return note;
+  if (answer.carFree !== true || label) return note;
   return (
     <>
       <p className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-xs text-foreground">

@@ -28,5 +28,7 @@ describe("streetFirst", () => {
     expect(streetFirst({ spaces: spaces(83, 83), garageKm: 2, carFree: true })).toBeNull();
     expect(streetFirst({ spaces: spaces(0), garageKm: 2, carFree: false })).toBeNull();
     expect(streetFirst({ spaces: null, garageKm: 2, carFree: false })).toBeNull();
+    // Car-free status unknown (still loading, or the check failed).
+    expect(streetFirst({ spaces: spaces(83, 83), garageKm: 2, carFree: null })).toBeNull();
   });
 });

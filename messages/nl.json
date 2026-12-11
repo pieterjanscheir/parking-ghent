@@ -318,9 +318,9 @@
     "street": {
       "title": "Parkeer op straat",
       "free": "{count, plural, one {Ongeveer # gratis plaats} other {Ongeveer # gratis plaatsen}} binnen {radius} m.",
-      "far": "{count, plural, one {Ongeveer # betalende plaats} other {Ongeveer # betalende plaatsen}} binnen {radius} m, terwijl de dichtste garage met plaats {minutes} min wandelen is.",
+      "far": "{count, plural, one {Ongeveer # betalende plaats} other {Ongeveer # betalende plaatsen}} binnen {radius} m, terwijl de aangeraden garage {minutes} min wandelen is.",
       "noGarage": "{count, plural, one {Ongeveer # betalende plaats} other {Ongeveer # betalende plaatsen}} binnen {radius} m, en geen enkele garage heeft nu ruim plaats.",
-      "disc": "Leg je parkeerschijf (blauwe zone).",
+      "disc": "{count, plural, one {Voor één ervan heb je een parkeerschijf nodig (blauwe zone).} other {Voor # ervan heb je een parkeerschijf nodig (blauwe zone).}}",
       "noLiveCount": "Geen live telling, dus hou een garage in gedachten.",
       "fallback": "Als de straat vol staat"
     }
