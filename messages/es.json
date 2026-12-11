@@ -314,7 +314,16 @@
     "noLiveCount": "sin recuento en directo",
     "details": "Detalles",
     "walkRoute": "Ruta a pie desde este aparcamiento",
-    "walkRouteLabel": "Ruta a pie de {garage} a {place}"
+    "walkRouteLabel": "Ruta a pie de {garage} a {place}",
+    "street": {
+      "title": "Aparca en la calle",
+      "free": "{count, plural, one {Una plaza gratuita} other {Unas # plazas gratuitas}} a menos de {radius} m.",
+      "far": "{count, plural, one {Una plaza de pago} other {Unas # plazas de pago}} a menos de {radius} m, mientras que el aparcamiento más cercano con sitio está a {minutes} min a pie.",
+      "noGarage": "{count, plural, one {Una plaza de pago} other {Unas # plazas de pago}} a menos de {radius} m, y ningún aparcamiento tiene sitio de sobra ahora mismo.",
+      "disc": "Usa un disco de estacionamiento (zona azul).",
+      "noLiveCount": "No hay recuento en directo, así que ten un aparcamiento en mente.",
+      "fallback": "Si la calle está llena"
+    }
   },
   "alternatives": {
     "title": "Aparcamientos cercanos",

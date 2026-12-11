@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { Parking } from "@/lib/parkings.schema";
 import messages from "@/messages/en.json";
 import { DestinationAdvice } from "./destination-advice";
 
@@ -48,5 +49,37 @@ describe("DestinationAdvice arrival", () => {
     // The clock is set back a little: the expired plan stays gone.
     rerender(advice(ghent("09:55")));
     expect(day()).toBe("now");
+  });
+});
+
+describe("DestinationAdvice street first", () => {
+  afterEach(cleanup);
+
+  const garage = {
+    id: "loop",
+    name: "P+R The Loop",
+    freeSpaces: 134,
+    lat: 51.03,
+    lng: 3.69,
+  } as unknown as Parking;
+
+  it("leads with the street and offers the garage for when it is full", () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={messages} timeZone="Europe/Brussels">
+        <DestinationAdvice
+          place="Tramstraat"
+          suggestion={{ best: garage, bestKm: 2, passedOver: null, runnerUp: { parking: garage, km: 2.4 } }}
+          parkAndRide={null}
+          now={0}
+          street={{ reason: "free", spaces: { total: 83, free: 83, disc: 0 } }}
+        />
+      </NextIntlClientProvider>,
+    );
+    expect(screen.getByText("Park on the street")).toBeTruthy();
+    expect(screen.getByText(/About 83 free spaces within 300 m\./)).toBeTruthy();
+    expect(screen.getByText("If the street is full")).toBeTruthy();
+    expect(screen.getByText("P+R The Loop")).toBeTruthy();
+    // The garage is plan B already: no second plan B.
+    expect(screen.queryByText("Plan B if it's full:")).toBeNull();
   });
 });

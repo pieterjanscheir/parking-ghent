@@ -314,7 +314,16 @@
     "noLiveCount": "no live count",
     "details": "Details",
     "walkRoute": "Walking route from this garage",
-    "walkRouteLabel": "Walking route from {garage} to {place}"
+    "walkRouteLabel": "Walking route from {garage} to {place}",
+    "street": {
+      "title": "Park on the street",
+      "free": "{count, plural, one {About # free space} other {About # free spaces}} within {radius} m.",
+      "far": "{count, plural, one {About # paid space} other {About # paid spaces}} within {radius} m, while the nearest garage with room is a {minutes} min walk.",
+      "noGarage": "{count, plural, one {About # paid space} other {About # paid spaces}} within {radius} m, and no garage has comfortable room right now.",
+      "disc": "Use a parking disc (blue zone).",
+      "noLiveCount": "No live count, so keep a garage in mind.",
+      "fallback": "If the street is full"
+    }
   },
   "alternatives": {
     "title": "Nearby garages",

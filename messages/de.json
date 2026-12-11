@@ -314,7 +314,16 @@
     "noLiveCount": "keine Live-Zählung",
     "details": "Details",
     "walkRoute": "Fußweg ab diesem Parkhaus",
-    "walkRouteLabel": "Fußweg von {garage} nach {place}"
+    "walkRouteLabel": "Fußweg von {garage} nach {place}",
+    "street": {
+      "title": "Parken Sie auf der Straße",
+      "free": "{count, plural, one {Etwa # kostenloser Platz} other {Etwa # kostenlose Plätze}} im Umkreis von {radius} m.",
+      "far": "{count, plural, one {Etwa # gebührenpflichtiger Platz} other {Etwa # gebührenpflichtige Plätze}} im Umkreis von {radius} m, das nächste Parkhaus mit Platz ist dagegen {minutes} Min. zu Fuß entfernt.",
+      "noGarage": "{count, plural, one {Etwa # gebührenpflichtiger Platz} other {Etwa # gebührenpflichtige Plätze}} im Umkreis von {radius} m, und kein Parkhaus hat gerade genug Platz.",
+      "disc": "Legen Sie eine Parkscheibe aus (blaue Zone).",
+      "noLiveCount": "Keine Live-Zählung, behalten Sie also ein Parkhaus im Hinterkopf.",
+      "fallback": "Wenn die Straße voll ist"
+    }
   },
   "alternatives": {
     "title": "Parkhäuser in der Nähe",

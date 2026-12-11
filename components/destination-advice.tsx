@@ -1,16 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, Footprints, Sparkles } from "lucide-react";
+import { ExternalLink, Footprints, ParkingCircle, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { LatLng } from "@/lib/geo";
+import { walkingMinutes, type LatLng } from "@/lib/geo";
 import type { Parking } from "@/lib/parkings.schema";
 import { isAhead, weekdayOf, type Arrival } from "@/lib/arrival";
 import { ArrivalPicker } from "./arrival-picker";
 import { PlannedAdvice } from "./planned-advice";
 import type { ParkAndRideHint, Suggestion } from "@/lib/recommend";
+import type { StreetFirstReason } from "@/lib/street-first";
+import { STREET_SPACES_RADIUS_M, type StreetSpaces } from "@/lib/street-spaces";
 import { ParkingActions } from "./parking-actions";
+import { cn } from "@/lib/utils";
 import { useFormatDistance } from "./use-labels";
 import { UsuallyFullNote } from "./usually-full-note";
 
@@ -28,6 +31,9 @@ type Props = {
   // are measured from. Without them there is no "Arriving:" picker.
   parkings?: Parking[];
   origin?: LatLng | null;
+  // When the street beats a garage here (see lib/street-first.ts): the card
+  // leads with the street and offers the garage for when it is full.
+  street?: { reason: StreetFirstReason; spaces: StreetSpaces } | null;
   // An extra line at the bottom of the panel (street parking at the
   // destination).
   children?: React.ReactNode;
@@ -43,6 +49,7 @@ export function DestinationAdvice({
   now,
   parkings,
   origin = null,
+  street = null,
   children,
 }: Props) {
   const [chosen, setChosen] = useState<Arrival | null>(null);
@@ -81,6 +88,33 @@ export function DestinationAdvice({
         <ArrivalPicker now={now} value={arrival} onChange={setChosen} />
       ) : null}
 
+      {street ? (
+        <div className="mt-2">
+          <p className="inline-flex items-center gap-1.5 font-heading text-xl font-bold tracking-tight">
+            <ParkingCircle className="size-5 text-primary" aria-hidden />
+            {t("street.title")}
+          </p>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            {t(`street.${street.reason}`, {
+              count: street.reason === "free"
+                ? street.spaces.free + street.spaces.disc
+                : street.spaces.total,
+              radius: STREET_SPACES_RADIUS_M,
+              minutes: suggestion ? walkingMinutes(suggestion.bestKm) : 0,
+            })}{" "}
+            {street.reason === "free" && street.spaces.disc > 0 && street.spaces.free === 0
+              ? `${t("street.disc")} `
+              : null}
+            {t("street.noLiveCount")}
+          </p>
+          {suggestion || arrival ? (
+            <p className="mt-3 border-t border-primary/15 pt-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              {t("street.fallback")}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
       {arrival && parkings && origin ? (
         <PlannedAdvice
           parkings={parkings}
@@ -95,7 +129,10 @@ export function DestinationAdvice({
             <div className="min-w-0">
               <Link
                 href={`/parkings/${encodeURIComponent(suggestion.best.id)}`}
-                className="font-heading text-xl font-bold tracking-tight underline-offset-4 hover:underline"
+                className={cn(
+                  "font-heading font-bold tracking-tight underline-offset-4 hover:underline",
+                  street ? "text-base" : "text-xl",
+                )}
               >
                 {suggestion.best.name}
               </Link>
@@ -139,7 +176,8 @@ export function DestinationAdvice({
               </a>
             </p>
           ) : null}
-          {suggestion.runnerUp ? (
+          {/* With the street first, the garage already is plan B. */}
+          {suggestion.runnerUp && !street ? (
             <p className="mt-2 border-t border-primary/15 pt-2 text-xs text-muted-foreground">
               {t("runnerUp")}{" "}
               <Link
@@ -155,7 +193,7 @@ export function DestinationAdvice({
             </p>
           ) : null}
         </>
-      ) : (
+      ) : street ? null : (
         <p className="mt-2 text-sm text-muted-foreground">{t("none")}</p>
       )}
 

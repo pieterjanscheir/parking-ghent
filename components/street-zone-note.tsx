@@ -42,6 +42,27 @@ function readAnswer(key: string, json: unknown): Answer {
   return { key, color, url, carFree: body?.carFree === true, residentZone };
 }
 
+// The street-parking zone at a spot, from /api/street-zone. null while
+// loading, and when it can't be fetched.
+export function useStreetZone(at: LatLng): Answer | null {
+  const key = formatLatLng(at);
+  const [answer, setAnswer] = useState<Answer | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`/api/street-zone?at=${encodeURIComponent(key)}`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((json: unknown) => setAnswer(readAnswer(key, json)))
+      .catch(() => {
+        /* aborted, offline or unavailable: stay silent */
+      });
+    return () => controller.abort();
+  }, [key]);
+
+  // An answer for an earlier destination doesn't apply to this one.
+  return answer && answer.key === key ? answer : null;
+}
+
 // "Street parking at Gravensteen: red zone (paid)" — which of the city's
 // street-parking zones the destination is in, with a link to the city's
 // rates. Shows nothing until the answer is in, and nothing if it can't be
@@ -68,22 +89,8 @@ export function StreetZoneNote({
   className?: string;
 }) {
   const t = useTranslations("street");
-  const key = formatLatLng(at);
-  const [answer, setAnswer] = useState<Answer | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`/api/street-zone?at=${encodeURIComponent(key)}`, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-      .then((json: unknown) => setAnswer(readAnswer(key, json)))
-      .catch(() => {
-        /* aborted, offline or unavailable: stay silent */
-      });
-    return () => controller.abort();
-  }, [key]);
-
-  // An answer for an earlier destination doesn't apply to this one.
-  if (!answer || answer.key !== key) return null;
+  const answer = useStreetZone(at);
+  if (!answer) return null;
   const note = (
     <p
       className={cn(
