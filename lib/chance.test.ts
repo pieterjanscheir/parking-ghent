@@ -8,10 +8,10 @@ import { buildProfile } from "./history-profile";
 const ghent = (date: string, time: string) => Date.parse(`${date}T${time}:00+01:00`);
 const CAPACITY = 400;
 
-// One reading per garage at 14:10 on each date.
-function profileOf(days: Record<string, Record<string, number>>, now = ghent("2026-12-18", "23:00")) {
+// One reading per garage at `time` (14:10 by default) on each date.
+function profileOf(days: Record<string, Record<string, number>>, now = ghent("2026-12-18", "23:00"), time = "14:10") {
   const snapshots: Snapshot[] = Object.entries(days).map(([date, readings]) => {
-    const t = Math.floor(ghent(date, "14:10") / 1000);
+    const t = Math.floor(ghent(date, time) / 1000);
     return {
       t,
       g: Object.fromEntries(
@@ -86,6 +86,17 @@ describe("chanceAt", () => {
     expect(nextWeek.expectedFree).toBe(chanceAt(profile, "reep", "2027-01-23", 14)!.expectedFree);
   });
 
+  it("counts a shopping Sunday only during its shopping hours", () => {
+    // Ordinary Sundays in January 2027, then the shopping Sunday of 7 February.
+    const sundays = ["2027-01-10", "2027-01-17", "2027-01-24"];
+    const morning = profileOf(Object.fromEntries(sundays.map((d) => [d, { reep: 250 }])), ghent("2027-02-06", "23:00"), "09:10");
+    const early = chanceAt(morning, "reep", "2027-02-07", 9)!;
+    expect(early.kind).toBe("");
+    expect(early.reason).not.toBe("noSimilarDays");
+    const afternoon = profileOf(Object.fromEntries(sundays.map((d) => [d, { reep: 250 }])), ghent("2027-02-06", "23:00"));
+    expect(chanceAt(afternoon, "reep", "2027-02-07", 14)).toMatchObject({ kind: "shoppingSunday", reason: "noSimilarDays" });
+  });
+
   it("has nothing to say without per-day data", () => {
     const profile = profileOf({ "2026-11-28": { reep: 250 } });
     const v1 = { ...profile, v: 1 as const, days: undefined, garages: { reep: { ...profile.garages.reep, a: undefined, m: undefined } } };
@@ -101,6 +112,7 @@ const live = (id: string, freeSpaces: number) => ({
   hasLiveData: true,
   freeSpaces,
   totalSpaces: CAPACITY,
+  lastUpdatedAt: null as number | null,
 });
 
 describe("busyness", () => {
@@ -112,6 +124,14 @@ describe("busyness", () => {
     const result = busyness(profile, [live("a", 100), live("b", 100), live("c", 100)], now);
     // 900 parked instead of 600.
     expect(result).toEqual({ ratio: 1.5, garages: 3 });
+  });
+
+  it("leaves out garages whose count is stale", () => {
+    const stale = { ...live("d", 0), lastUpdatedAt: now - 60 * 60_000 };
+    const fresh = [live("a", 100), live("b", 100), live("c", 100)].map((p) => ({ ...p, lastUpdatedAt: now - 60_000 }));
+    expect(busyness(profile, [...fresh, stale], now)).toEqual({ ratio: 1.5, garages: 3 });
+    // Without the stale one there are too few to compare.
+    expect(busyness(profile, [fresh[0], fresh[1], stale], now)).toBeNull();
   });
 
   it("needs enough garages, and daytime", () => {
@@ -145,6 +165,15 @@ describe("chanceNow", () => {
     expect(edge.probability).toBeGreaterThan(0.4);
     expect(edge.probability).toBeLessThan(0.6);
     expect(edge.reason).toBe("variable");
+  });
+
+  it("looks half an hour ahead of now, not of an older reading", () => {
+    // The newest reading is 20 minutes old: the series runs from then.
+    const at = (m: number, free: number) => ({ timestamp: now - 20 * 60_000 + m * 60_000, freeSpaces: free, freeLo: free - 2, freeHi: free + 2 });
+    const old = { confidence: "high", forecast: { series: [at(0, 100), at(30, 100), at(50, 2)] } } as unknown as Trend;
+    const chance = chanceNow(live("x", 100), old, null, now)!;
+    expect(chance.expectedFree).toBe(2);
+    expect(chance.probability).toBeLessThan(0.1);
   });
 
   it("is nothing for a garage without a live count", () => {

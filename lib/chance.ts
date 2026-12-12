@@ -1,4 +1,5 @@
 import { daysBetween } from "./arrival";
+import { isStale } from "./freshness";
 import { behavesLike, dayKindKey } from "./city-calendar";
 import type { Trend } from "./forecast";
 import { ghentHour, recencyWeight, weightedMedian, type Profile } from "./history-profile";
@@ -78,7 +79,7 @@ function comparableDays(profile: Profile, garageId: string, date: string, hour: 
   const garage = profile.garages[garageId];
   if (!garage?.m || !garage.a || !profile.days) return [];
   const weekday = behavesLike(date);
-  const kind = dayKindKey(date);
+  const kind = dayKindKey(date, hour);
   const samples: Sample[] = [];
   profile.days.forEach((day, index) => {
     // Only whole days before the one asked about.
@@ -86,7 +87,7 @@ function comparableDays(profile: Profile, garageId: string, date: string, hour: 
     const value = garage.m?.[index]?.[hour];
     const average = garage.a?.[index]?.[hour];
     if (value === null || value === undefined || average === null || average === undefined) return;
-    const other = dayKindKey(day);
+    const other = dayKindKey(day, hour);
     samples.push({
       value,
       average,
@@ -145,7 +146,7 @@ export function chanceAt(
     weightedMedian(samples.map((s) => ({ value: adjust(s.average, capacity, factor), weight: s.weight }))),
   );
 
-  const kind = dayKindKey(date);
+  const kind = dayKindKey(date, hour);
   const days = samples.length;
   const similarDays = samples.filter((s) => s.sameKind).length;
   const clearCut = probability >= 0.8 || probability <= 0.2;
@@ -175,6 +176,7 @@ type LiveCount = {
   hasLiveData: boolean;
   freeSpaces: number;
   totalSpaces: number;
+  lastUpdatedAt: number | null;
 };
 
 // Only hours when people park: at 06:00 a few cars more is a big ratio of
@@ -186,7 +188,7 @@ const BUSY_MIN_CARS = 100;
 const BUSY_CLAMP = { lo: 0.6, hi: 1.6 };
 
 // How today compares with comparable days, right now, over all garages with
-// a live count: the city's garages fill together, so pooling them gives a
+// a live, current count: the city's garages fill together, so pooling them gives a
 // steadier figure than any one garage.
 export function busyness(
   profile: Profile | null,
@@ -200,7 +202,8 @@ export function busyness(
   let actual = 0;
   let garages = 0;
   for (const p of parkings) {
-    if (!p.isOpen || !p.hasLiveData || p.totalSpaces <= 0) continue;
+    // A stale count says nothing about now, and would skew the pooled ratio.
+    if (!p.isOpen || !p.hasLiveData || p.totalSpaces <= 0 || isStale(p, now)) continue;
     const samples = comparableDays(profile, p.id, date, hour);
     if (samples.length < 2) continue;
     const usualFree = weightedMedian(samples.map((s) => ({ value: s.average, weight: s.weight })));
@@ -246,9 +249,10 @@ export function chanceNow(
   const pattern =
     arriveHour.date === date ? chanceAt(profile, parking.id, date, arriveHour.hour, { need, busy }) : null;
 
-  const point = trend?.forecast.series.find(
-    (p) => p.timestamp >= trend.forecast.series[0].timestamp + ARRIVE_IN_MINUTES * 60_000,
-  );
+  // The series starts at the newest reading, which can be minutes old: pick
+  // the point for half an hour from *now*. Past its end, use the count.
+  const arriveAt = now + ARRIVE_IN_MINUTES * 60_000;
+  const point = trend?.forecast.series.find((p) => p.timestamp >= arriveAt);
   let live: number;
   let liveFree: number;
   if (point) {
@@ -286,7 +290,7 @@ export function chanceNow(
     reason,
     days: pattern?.days ?? 0,
     similarDays: pattern?.similarDays ?? 0,
-    kind: dayKindKey(date),
+    kind: dayKindKey(date, arriveHour.date === date ? arriveHour.hour : undefined),
   };
 }
 

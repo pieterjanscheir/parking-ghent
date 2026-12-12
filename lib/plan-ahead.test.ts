@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { SLOT_COUNT, slotOf, type Profile } from "./history-profile";
+import type { Snapshot } from "./history-archive";
+import { buildProfile, SLOT_COUNT, slotOf, type Profile } from "./history-profile";
 import type { Parking } from "./parkings.schema";
 import { hasPatternAt, suggestGarageAt } from "./plan-ahead";
 
@@ -63,5 +64,50 @@ describe("hasPatternAt", () => {
   it("ignores a garage the planner can't place", () => {
     const nowhere = { id: "nowhere", name: "nowhere", lat: null, lng: null } as unknown as Parking;
     expect(hasPatternAt([nowhere], profile({ nowhere: [200, 3] }), SAT_DATE, 14)).toBe(false);
+  });
+});
+
+// A profile with per-day data (version 2): readings on three ordinary
+// Saturdays, as [time, { garage: free }] pairs.
+const ghent = (date: string, time: string) => Date.parse(`${date}T${time}:00+01:00`);
+const SATURDAYS = ["2026-11-14", "2026-11-21", "2026-11-28"];
+// A later ordinary Saturday, planned from the profile built on 18 December.
+const LATER = "2027-01-16";
+function profileV2(readings: [string, Record<string, number>][]): Profile {
+  const snapshots: Snapshot[] = SATURDAYS.flatMap((date) =>
+    readings.map(([time, free]) => {
+      const t = Math.floor(ghent(date, time) / 1000);
+      return {
+        t,
+        g: Object.fromEntries(Object.entries(free).map(([id, f]) => [id, { f, c: 400, u: t - 60, o: 1 as const }])),
+      };
+    }),
+  );
+  return buildProfile(snapshots, ghent("2026-12-18", "23:00"));
+}
+
+describe("suggestGarageAt with chances", () => {
+  it("passes a garage that usually fills up within the hour, though its average looks fine", () => {
+    // near: 200 free at 14:10 but 2 by 14:50 every Saturday; mid always has room.
+    const p = profileV2([
+      ["14:10", { near: 200, mid: 150 }],
+      ["14:50", { near: 2, mid: 150 }],
+    ]);
+    const s = suggestGarageAt([NEAR, MID], ORIGIN, p, LATER, 14)!;
+    expect(s.passedOver).toMatchObject({ parking: { id: "near" }, reason: "usuallyFull" });
+    expect(s.best.parking.id).toBe("mid");
+    expect(s.best.chance!.probability).toBeGreaterThanOrEqual(0.6);
+    expect(s.best.free).toBe(s.best.chance!.expectedFree);
+    expect(s.best.free).toBe(150);
+  });
+
+  it("moves a plan for later today to another garage when the city is busier than usual", () => {
+    // near usually has 60 free (340 parked); 30% busier fills it.
+    const p = profileV2([["14:10", { near: 60, mid: 250 }]]);
+    expect(suggestGarageAt([NEAR, MID], ORIGIN, p, LATER, 14)!.best.parking.id).toBe("near");
+    const busy = { ratio: 1.3, now: ghent(LATER, "13:30") };
+    const s = suggestGarageAt([NEAR, MID], ORIGIN, p, LATER, 14, { busy })!;
+    expect(s.best.parking.id).toBe("mid");
+    expect(s.passedOver).toMatchObject({ parking: { id: "near" }, reason: "usuallyFull" });
   });
 });

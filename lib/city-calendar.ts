@@ -189,8 +189,15 @@ export const CITY_EVENTS: readonly CityEvent[] = [
 ];
 
 // All events covering that date. Dates as "YYYY-MM-DD" compare as strings.
-export function eventsOn(date: string): CityEvent[] {
-  return CITY_EVENTS.filter((event) => event.from <= date && date <= event.to);
+// With an hour, an event with set hours (a shopping Sunday's 13:00–18:00)
+// only counts inside them: at 09:00 that Sunday is still an ordinary Sunday.
+export function eventsOn(date: string, hour?: number): CityEvent[] {
+  return CITY_EVENTS.filter(
+    (event) =>
+      event.from <= date &&
+      date <= event.to &&
+      (hour === undefined || !event.hours || (event.hours.from <= hour && hour < event.hours.to)),
+  );
 }
 
 const SUNDAY = 6;
@@ -205,9 +212,10 @@ export function behavesLike(date: string): number {
 // the events that really change the numbers (medium or high impact), sorted
 // and joined, or "" for an ordinary day. School holidays (low impact) only
 // show when they are the only thing going on, so a quiet holiday week is still
-// told apart from term time.
-export function dayKindKey(date: string): string {
-  const events = eventsOn(date);
+// told apart from term time. With an hour, only events on at that hour count
+// (see eventsOn).
+export function dayKindKey(date: string, hour?: number): string {
+  const events = eventsOn(date, hour);
   const notable = events.filter((event) => event.impact !== "low");
   if (notable.length > 0) return [...new Set(notable.map((event) => event.kind))].sort().join("+");
   return events.some((event) => event.kind === "schoolHoliday") ? "schoolHoliday" : "";
