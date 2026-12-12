@@ -11,11 +11,11 @@ import { fetchParkings } from "@/lib/parkings";
 
 //
 // Once a night the same call also works out the weekly pattern from the last
-// four weeks (lib/history-profile-store.ts). `?profile=1` does that right
+// six weeks (lib/history-profile-store.ts). `?profile=1` does that right
 // away, for the first time or after a change to how it is calculated.
 
 // One feed request (4 s timeout, one retry) plus a read and a write; at
-// night also four weeks of day files.
+// night also six weeks of day files.
 export const maxDuration = 30;
 
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));

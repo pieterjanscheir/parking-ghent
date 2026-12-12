@@ -37,7 +37,10 @@ describe("buildProfile", () => {
     expect(typicalAt(profile, "reep", 3, 18)).toEqual({ hour: 18, free: 220, days: 1 });
     expect(profile.garages.reep.f).toHaveLength(SLOT_COUNT);
     expect(profile.garages.reep.c).toBe(455);
-    expect(profile).toMatchObject({ v: 1, from: "2026-11-19", to: "2026-11-19" });
+    expect(profile).toMatchObject({ v: 2, from: "2026-11-19", to: "2026-11-19", days: ["2026-11-19"] });
+    // Each day is kept too: the hour's average and its tightest moment.
+    expect(profile.garages.reep.a?.[0]?.[18]).toBe(220);
+    expect(profile.garages.reep.m?.[0]?.[18]).toBe(200);
   });
 
   it("takes the median over the days, so one unusual day doesn't shift it", () => {
@@ -70,7 +73,7 @@ describe("buildProfile", () => {
   });
 
   it("is empty without snapshots", () => {
-    expect(buildProfile([], THU_18)).toEqual({ v: 1, builtAt: Math.floor(THU_18 / 1000), from: null, to: null, garages: {} });
+    expect(buildProfile([], THU_18)).toEqual({ v: 2, builtAt: Math.floor(THU_18 / 1000), from: null, to: null, days: [], garages: {} });
   });
 });
 
@@ -79,7 +82,11 @@ describe("parseProfile", () => {
     const profile = buildProfile([snap(THU_18, 200)], THU_18);
     expect(parseProfile(JSON.stringify(profile))).toEqual(profile);
     expect(parseProfile("{oops")).toBeNull();
-    expect(parseProfile(JSON.stringify({ ...profile, v: 2 }))).toBeNull();
+    expect(parseProfile(JSON.stringify({ ...profile, v: 3 }))).toBeNull();
+    // A version 1 file, saved before every day was kept, still reads.
+    const v1 = { v: 1, builtAt: profile.builtAt, from: profile.from, to: profile.to };
+    const garages = { reep: { c: 455, f: profile.garages.reep.f, n: profile.garages.reep.n } };
+    expect(parseProfile(JSON.stringify({ ...v1, garages }))?.v).toBe(1);
     expect(parseProfile(JSON.stringify({ ...profile, garages: { reep: { c: 1, f: [1], n: [1] } } }))).toBeNull();
   });
 });
@@ -114,24 +121,24 @@ describe("isProfileRun", () => {
 });
 
 describe("rebuildProfile", () => {
-  it("builds the pattern from the last four weeks of day files and replaces the old one", async () => {
+  it("builds the pattern from the last six weeks of day files and replaces the old one", async () => {
     const store = memoryStore();
     const line = (ms: number, free: number) => `${JSON.stringify(snap(ms, free))}\n`;
     store.files.set(dayFile(dayKey(THU_18)), line(THU_18, 230));
     store.files.set(dayFile(dayKey(THU_18 - WEEK)), line(THU_18 - WEEK, 210));
-    // Exactly four weeks back still counts: at midnight today's own file is
-    // empty, and this is the fourth full day of its weekday. That Thursday
+    // Exactly six weeks back still counts: at midnight today's own file is
+    // empty, and this is the sixth full day of its weekday. That Thursday
     // was still summer time, so 18:00 in Ghent was an hour earlier in UTC.
-    const fourWeeksAgo = THU_18 - 4 * WEEK - 60 * MIN;
-    store.files.set(dayFile(dayKey(fourWeeksAgo)), line(fourWeeksAgo, 190));
-    // Five weeks back: too old to count.
-    store.files.set(dayFile(dayKey(THU_18 - 5 * WEEK)), line(THU_18 - 5 * WEEK, 1));
+    const sixWeeksAgo = THU_18 - 6 * WEEK - 60 * MIN;
+    store.files.set(dayFile(dayKey(sixWeeksAgo)), line(sixWeeksAgo, 190));
+    // Seven weeks back: too old to count.
+    store.files.set(dayFile(dayKey(THU_18 - 7 * WEEK - 60 * MIN)), line(THU_18 - 7 * WEEK - 60 * MIN, 1));
     store.files.set(PROFILE_FILE, "an older pattern");
 
-    // Run later that same Thursday (23:00 UTC): today plus the 28 days before.
+    // Run later that same Thursday (23:00 UTC): today plus the 42 days before.
     expect(await rebuildProfile(store, THU_18 + 6 * 60 * MIN)).toEqual({ days: 3, garages: 1 });
     const profile = await readProfile(store);
-    // The median of 190, 210 and 230.
+    // The weighted median of 190 (six weeks old), 210 and 230.
     expect(typicalAt(profile, "reep", 3, 18)).toEqual({ hour: 18, free: 210, days: 3 });
     expect(profile?.garages.reep.n[slotOf(3, 18)]).toBe(3);
   });

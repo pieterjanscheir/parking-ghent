@@ -52,7 +52,9 @@ import {
   type SortKey,
 } from "@/lib/parkings";
 import type { DirectoryEntry } from "@/lib/directory";
+import { busyness, chanceNow, type Chance } from "@/lib/chance";
 import { nearestParkAndRide, suggestGarage } from "@/lib/recommend";
+import { useTypicalProfile } from "@/lib/use-typical-profile";
 import type { Parking } from "@/lib/parkings.schema";
 import type { Trend } from "@/lib/parking-history";
 import { cn } from "@/lib/utils";
@@ -246,16 +248,30 @@ export function ParkingOverview({
   // The short answer for wherever distances are measured from: a destination
   // or the visitor's own location. It looks at every live garage, whatever
   // the search and filters below are set to.
+  // The chance of a space per garage (lib/chance.ts): the live forecast
+  // blended with how comparable days went, adjusted for how busy today is.
+  const profile = useTypicalProfile();
+  const odds = useMemo(() => {
+    if (now === 0) return { busy: null, chances: {} as Record<string, Chance | null> };
+    const ratio = busyness(profile ?? null, parkings, now);
+    const busy = ratio ? { ratio: ratio.ratio, now } : null;
+    const chances: Record<string, Chance | null> = {};
+    for (const p of parkings) {
+      chances[p.id] = isStale(p, now) ? null : chanceNow(p, trendsById[p.id], profile ?? null, now, { busy });
+    }
+    return { busy, chances };
+  }, [profile, parkings, trendsById, now]);
+
   const advice = useMemo(() => {
     if (!origin) return null;
-    const suggestion = suggestGarage(parkings, origin, trendsById, now);
+    const suggestion = suggestGarage(parkings, origin, trendsById, now, odds.chances);
     const ride = nearestParkAndRide(parkings, extras, origin, now);
     return {
       suggestion,
       // Not worth a second line when the suggestion is that Park & Ride.
       parkAndRide: ride && ride.id !== suggestion?.best.id ? ride : null,
     };
-  }, [parkings, extras, origin, trendsById, now]);
+  }, [parkings, extras, origin, trendsById, now, odds]);
 
   const filteredExtras = useMemo(
     () => sortExtras(filterExtras(extras, filters), origin),
@@ -339,6 +355,8 @@ export function ParkingOverview({
               now={now}
               parkings={parkings}
               origin={origin}
+              chances={odds.chances}
+              busy={odds.busy}
             >
               <StreetZoneNote place={destination.name} at={destination} />
               <StreetOptions at={destination} />
@@ -351,6 +369,8 @@ export function ParkingOverview({
               now={now}
               parkings={parkings}
               origin={origin}
+              chances={odds.chances}
+              busy={odds.busy}
             />
           ) : null}
         </div>
