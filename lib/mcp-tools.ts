@@ -186,6 +186,7 @@ const PASS_REASON = {
   full: "is full",
   almostFull: "has only a few spaces left",
   fillingUp: "is likely to be full soon",
+  lowChance: "has a low chance of a space by the time you arrive",
 } as const;
 
 function resolvePlace(
