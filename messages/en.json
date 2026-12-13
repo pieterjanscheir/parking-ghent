@@ -288,7 +288,8 @@
       "noData": "{name} is closer, but has no reliable count right now.",
       "full": "{name} is closer, but it is full.",
       "almostFull": "{name} is closer, but has only {count, plural, one {# space} other {# spaces}} left.",
-      "fillingUp": "{name} is closer, but is likely full in about {minutes} min."
+      "fillingUp": "{name} is closer, but is likely full in about {minutes} min.",
+      "lowChance": "{name} is closer, but has only a {percent}% chance of a space by the time you get there."
     },
     "usuallyFull": "Usually full by {time} on a typical {weekday}: go soon, or keep plan B in mind.",
     "arrival": {
@@ -323,6 +324,46 @@
       "disc": "{count, plural, one {One of them needs a parking disc (blue zone).} other {# of them need a parking disc (blue zone).}}",
       "noLiveCount": "No live count, so keep a garage in mind.",
       "fallback": "If the street is full"
+    },
+    "longShot": "No garage has a good chance of a space right now: this one has the best odds. Keep a Park & Ride in mind.",
+    "chance": {
+      "line": "{percent}% chance of a space",
+      "short": "{percent}% chance",
+      "confidence": {
+        "high": "high confidence",
+        "medium": "medium confidence",
+        "low": "low confidence"
+      },
+      "basis": "Based on {count, plural, one {# comparable earlier day} other {# comparable earlier days}}.",
+      "similar": "{count, plural, one {# of them was a day like this one.} other {# of them were days like this one.}}",
+      "liveOnly": "Based on the live trend only.",
+      "noSimilar": "None of them was like this day ({event}), so treat it as a rough guess.",
+      "reason": {
+        "fewDays": "Few days measured so far.",
+        "variable": "Those days went different ways.",
+        "noSimilarDays": "None of them was a day like this one."
+      },
+      "kinds": {
+        "christmasMarket": "Christmas market",
+        "shoppingSunday": "shopping Sunday",
+        "publicHoliday": "public holiday",
+        "schoolHoliday": "school holidays",
+        "gentseFeesten": "Gentse Feesten",
+        "lightFestival": "Light Festival",
+        "sales": "sales"
+      }
+    },
+    "cityDay": {
+      "busier": {
+        "today": "{event} today: garages near the centre fill up earlier than usual.",
+        "other": "{event} that day: garages near the centre fill up earlier than usual."
+      },
+      "holiday": {
+        "today": "Public holiday today: compared with earlier Sundays.",
+        "other": "Public holiday that day: compared with earlier Sundays."
+      },
+      "busyNow": "Garages are {percent}% busier than usual for this time: the chances below account for it.",
+      "quietNow": "Garages are {percent}% quieter than usual for this time."
     }
   },
   "alternatives": {

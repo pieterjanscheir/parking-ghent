@@ -6,8 +6,12 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { walkingMinutes, type LatLng } from "@/lib/geo";
 import type { Parking } from "@/lib/parkings.schema";
-import { isAhead, weekdayOf, type Arrival } from "@/lib/arrival";
+import { isAhead, type Arrival } from "@/lib/arrival";
 import { ArrivalPicker } from "./arrival-picker";
+import { ChanceLine } from "./chance-line";
+import { CityDayNote } from "./city-day-note";
+import { percent, type Chance } from "@/lib/chance";
+import { ghentHour } from "@/lib/history-profile";
 import { PlannedAdvice } from "./planned-advice";
 import type { ParkAndRideHint, Suggestion } from "@/lib/recommend";
 import type { StreetFirstReason } from "@/lib/street-first";
@@ -34,6 +38,10 @@ type Props = {
   // When the street beats a garage here (see lib/street-first.ts): the card
   // leads with the street and offers the garage for when it is full.
   street?: { reason: StreetFirstReason; spaces: StreetSpaces } | null;
+  // The chance of a space per garage (lib/chance.ts), and how much busier
+  // than usual the garages are right now, when known.
+  chances?: Record<string, Chance | null>;
+  busy?: { ratio: number; now: number } | null;
   // An extra line at the bottom of the panel (street parking at the
   // destination).
   children?: React.ReactNode;
@@ -50,6 +58,8 @@ export function DestinationAdvice({
   parkings,
   origin = null,
   street = null,
+  chances = {},
+  busy = null,
   children,
 }: Props) {
   const [chosen, setChosen] = useState<Arrival | null>(null);
@@ -91,6 +101,14 @@ export function DestinationAdvice({
         <ArrivalPicker now={now} value={arrival} onChange={setChosen} />
       ) : null}
 
+      {now !== 0 ? (
+        <CityDayNote
+          date={arrival?.date ?? ghentHour(now).date}
+          today={arrival === null || arrival.date === ghentHour(now).date}
+          busyRatio={arrival ? null : (busy?.ratio ?? null)}
+        />
+      ) : null}
+
       {streetNow ? (
         <div className="mt-2">
           <p className="inline-flex items-center gap-1.5 font-heading text-xl font-bold tracking-tight">
@@ -123,8 +141,9 @@ export function DestinationAdvice({
           parkings={parkings}
           origin={origin}
           walking={walking}
-          weekday={weekdayOf(arrival.date)}
+          date={arrival.date}
           hour={arrival.hour}
+          busy={busy}
         />
       ) : suggestion ? (
         <>
@@ -145,6 +164,9 @@ export function DestinationAdvice({
                   {t("free", { count: suggestion.best.freeSpaces })}
                 </span>
               </p>
+              {chances[suggestion.best.id] ? (
+                <ChanceLine chance={chances[suggestion.best.id]!} />
+              ) : null}
             </div>
             <ParkingActions parking={suggestion.best} variant="compact" />
           </div>
@@ -160,9 +182,22 @@ export function DestinationAdvice({
                       name: passed.parking.name,
                       minutes: passed.minutesUntilFull ?? 30,
                     })
-                  : t(`passed.${passed.reason}`, { name: passed.parking.name })
+                  : passed.reason === "lowChance" && chances[passed.parking.id]
+                    ? t("passed.lowChance", {
+                        name: passed.parking.name,
+                        percent: percent(chances[passed.parking.id]!),
+                      })
+                    : t(`passed.${passed.reason === "lowChance" ? "almostFull" : passed.reason}`, {
+                        name: passed.parking.name,
+                        count: passed.parking.freeSpaces,
+                      })
               : t("nearestToo")}
           </p>
+          {suggestion.longShot ? (
+            <p className="mt-2 text-xs font-medium text-amber-700 dark:text-amber-400">
+              {t("longShot")}
+            </p>
+          ) : null}
           <UsuallyFullNote garageId={suggestion.best.id} now={now} />
           {walkUrl && place ? (
             <p className="mt-2">
@@ -193,6 +228,9 @@ export function DestinationAdvice({
               <span className="text-foreground">
                 {t("free", { count: suggestion.runnerUp.parking.freeSpaces })}
               </span>
+              {chances[suggestion.runnerUp.parking.id]
+                ? ` · ${t("chance.short", { percent: percent(chances[suggestion.runnerUp.parking.id]!) })}`
+                : null}
             </p>
           ) : null}
         </>

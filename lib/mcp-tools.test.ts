@@ -250,9 +250,10 @@ describe("typicalAvailability", () => {
 
   it("ranks the garages by how much room they usually have at that hour", () => {
     const result = typicalAvailability(sources({ profile }), { weekday: "sat", hour: 14 });
+    // The more recent Saturday counts more (recencyWeight), so it decides.
     expect(result.garages).toEqual([
-      expect.objectContaining({ id: "middle", usually_free_spaces: 230, measured_on_days: 2, total_spaces: 400 }),
-      expect.objectContaining({ id: "near", usually_free_spaces: 30, measured_on_days: 2 }),
+      expect.objectContaining({ id: "middle", usually_free_spaces: 210, measured_on_days: 2, total_spaces: 400 }),
+      expect.objectContaining({ id: "near", usually_free_spaces: 40, measured_on_days: 2 }),
     ]);
     expect(result).toMatchObject({ weekday: "sat", hour: "14:00 (local time)", measuring_since: "2026-11-07" });
   });

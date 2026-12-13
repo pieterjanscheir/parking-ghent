@@ -6,15 +6,16 @@ import { cached } from "./ttl-cache";
 // Keeping the weekly pattern (lib/history-profile.ts) next to the archive it
 // is made from.
 //
-// Working it out means reading four weeks of day files. Doing that on a page
+// Working it out means reading six weeks of day files. Doing that on a page
 // view would be slow and would cost a storage read per file per visitor, so
 // the scheduled job that already runs every 10 minutes does it once a night
 // and saves the result as one small file. Pages only ever read that file.
 
 export const PROFILE_FILE = "history/v1/profile.json";
-// Four weeks: enough days per weekday for a median, recent enough to follow
-// the seasons.
-export const PROFILE_DAYS = 28;
+// Six weeks: enough days per weekday for a median and for a chance of a
+// space. Older days count less (recencyWeight in lib/history-profile.ts), so
+// the pattern still follows the season.
+export const PROFILE_DAYS = 42;
 const DAY_MS = 24 * 60 * 60_000;
 
 // The job runs every 10 minutes; the pattern is rebuilt on the first run of
@@ -28,8 +29,8 @@ export async function rebuildProfile(
   store: ArchiveStore,
   now: number,
 ): Promise<{ days: number; garages: number }> {
-  // Today's file is only partly filled (at midnight it is empty), so four
-  // full weeks reach one file further back: today plus the 28 days before.
+  // Today's file is only partly filled (at midnight it is empty), so six
+  // full weeks reach one file further back: today plus the 42 days before.
   const days = Array.from({ length: PROFILE_DAYS + 1 }, (_, back) => dayKey(now - back * DAY_MS));
   const files = await Promise.all(days.map((day) => store.read(dayFile(day))));
   const snapshots = files.flatMap((file) => (file ? parseDay(file.text) : []));

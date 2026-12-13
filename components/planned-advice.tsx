@@ -4,8 +4,10 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { LatLng } from "@/lib/geo";
 import type { Parking } from "@/lib/parkings.schema";
+import { percent } from "@/lib/chance";
 import { hasPatternAt, suggestGarageAt } from "@/lib/plan-ahead";
 import { useTypicalProfile } from "@/lib/use-typical-profile";
+import { ChanceLine } from "./chance-line";
 import { useFormatDistance } from "./use-labels";
 
 const clock = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
@@ -17,25 +19,30 @@ export function PlannedAdvice({
   parkings,
   origin,
   walking,
-  weekday,
+  date,
   hour,
+  busy = null,
 }: {
   parkings: Parking[];
   origin: LatLng;
   walking: boolean;
-  weekday: number;
+  // The Ghent date and hour of the arrival.
+  date: string;
   hour: number;
+  // How much busier than usual the garages are now: shifts a plan for later
+  // today (lib/chance.ts).
+  busy?: { ratio: number; now: number } | null;
 }) {
   const t = useTranslations("advice");
   const formatDistance = useFormatDistance();
   const profile = useTypicalProfile();
   if (profile === undefined) return null;
   const time = clock(hour);
-  const plan = profile ? suggestGarageAt(parkings, origin, profile, weekday, hour) : null;
+  const plan = profile ? suggestGarageAt(parkings, origin, profile, date, hour, { busy }) : null;
   if (!plan) {
     return (
       <p className="mt-2 text-sm text-muted-foreground">
-        {hasPatternAt(parkings, profile, weekday, hour)
+        {hasPatternAt(parkings, profile, date, hour)
           ? t("planned.none", { time })
           : t("planned.noPattern")}
       </p>
@@ -55,6 +62,7 @@ export function PlannedAdvice({
           {formatDistance(plan.best.km, walking)} ·{" "}
           <span className="text-foreground">{t("planned.free", { count: plan.best.free, time })}</span>
         </p>
+        {plan.best.chance ? <ChanceLine chance={plan.best.chance} /> : null}
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
         {passed
@@ -74,6 +82,9 @@ export function PlannedAdvice({
           <span className="text-foreground">
             {t("planned.free", { count: plan.runnerUp.free, time })}
           </span>
+          {plan.runnerUp.chance
+            ? ` · ${t("chance.short", { percent: percent(plan.runnerUp.chance) })}`
+            : null}
         </p>
       ) : null}
       <p className="mt-2 text-[11px] text-muted-foreground/80">{t("planned.source")}</p>

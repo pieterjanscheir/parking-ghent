@@ -288,7 +288,8 @@
       "noData": "{name} liegt näher, hat aber derzeit keine verlässliche Zählung.",
       "full": "{name} liegt näher, ist aber voll.",
       "almostFull": "{name} liegt näher, hat aber nur noch {count, plural, one {# freien Platz} other {# freie Plätze}}.",
-      "fillingUp": "{name} liegt näher, ist aber voraussichtlich in etwa {minutes} Min. voll."
+      "fillingUp": "{name} liegt näher, ist aber voraussichtlich in etwa {minutes} Min. voll.",
+      "lowChance": "{name} ist näher, hat aber nur {percent} % Chance auf einen Platz, wenn Sie ankommen."
     },
     "usuallyFull": "An einem normalen {weekday} meist gegen {time} voll: fahren Sie bald los oder denken Sie an Plan B.",
     "arrival": {
@@ -323,6 +324,46 @@
       "disc": "{count, plural, one {Für einen davon brauchen Sie eine Parkscheibe (blaue Zone).} other {Für # davon brauchen Sie eine Parkscheibe (blaue Zone).}}",
       "noLiveCount": "Keine Live-Zählung, behalten Sie also ein Parkhaus im Hinterkopf.",
       "fallback": "Wenn die Straße voll ist"
+    },
+    "longShot": "Kein Parkhaus hat gerade gute Chancen auf einen Platz: dieses hat die besten. Denken Sie an ein Park & Ride.",
+    "chance": {
+      "line": "{percent} % Chance auf einen Platz",
+      "short": "{percent} % Chance",
+      "confidence": {
+        "high": "hohe Sicherheit",
+        "medium": "mittlere Sicherheit",
+        "low": "geringe Sicherheit"
+      },
+      "basis": "Auf Basis {count, plural, one {# vergleichbaren früheren Tages} other {# vergleichbarer früherer Tage}}.",
+      "similar": "{count, plural, one {# davon war ein Tag wie dieser.} other {# davon waren Tage wie dieser.}}",
+      "liveOnly": "Nur auf Basis des Live-Trends.",
+      "noSimilar": "Keiner davon war wie dieser Tag ({event}), also nur eine grobe Schätzung.",
+      "reason": {
+        "fewDays": "Bisher erst wenige Tage gemessen.",
+        "variable": "Diese Tage verliefen unterschiedlich.",
+        "noSimilarDays": "Keiner dieser Tage war ein Tag wie dieser."
+      },
+      "kinds": {
+        "christmasMarket": "Weihnachtsmarkt",
+        "shoppingSunday": "verkaufsoffener Sonntag",
+        "publicHoliday": "Feiertag",
+        "schoolHoliday": "Schulferien",
+        "gentseFeesten": "Gentse Feesten",
+        "lightFestival": "Lichtfestival",
+        "sales": "Schlussverkauf"
+      }
+    },
+    "cityDay": {
+      "busier": {
+        "today": "{event} heute: Parkhäuser nahe dem Zentrum füllen sich früher als sonst.",
+        "other": "{event} an diesem Tag: Parkhäuser nahe dem Zentrum füllen sich früher als sonst."
+      },
+      "holiday": {
+        "today": "Feiertag heute: verglichen mit früheren Sonntagen.",
+        "other": "Feiertag an diesem Tag: verglichen mit früheren Sonntagen."
+      },
+      "busyNow": "Die Parkhäuser sind {percent} % voller als sonst um diese Zeit: die Chancen unten berücksichtigen das.",
+      "quietNow": "Die Parkhäuser sind {percent} % leerer als sonst um diese Zeit."
     }
   },
   "alternatives": {

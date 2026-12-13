@@ -288,7 +288,8 @@
       "noData": "{name} ligt dichter, maar heeft nu geen betrouwbare telling.",
       "full": "{name} ligt dichter, maar is volzet.",
       "almostFull": "{name} ligt dichter, maar heeft nog maar {count, plural, one {# plaats} other {# plaatsen}} vrij.",
-      "fillingUp": "{name} ligt dichter, maar is wellicht volzet binnen ongeveer {minutes} min."
+      "fillingUp": "{name} ligt dichter, maar is wellicht volzet binnen ongeveer {minutes} min.",
+      "lowChance": "{name} is dichter, maar heeft maar {percent}% kans op een plek tegen dat je er bent."
     },
     "usuallyFull": "Op een gewone {weekday} meestal vol rond {time}: ga snel, of hou plan B in gedachten.",
     "arrival": {
@@ -323,6 +324,46 @@
       "disc": "{count, plural, one {Voor één ervan heb je een parkeerschijf nodig (blauwe zone).} other {Voor # ervan heb je een parkeerschijf nodig (blauwe zone).}}",
       "noLiveCount": "Geen live telling, dus hou een garage in gedachten.",
       "fallback": "Als de straat vol staat"
+    },
+    "longShot": "Geen enkele garage heeft nu een goede kans op een plek: deze heeft de beste kansen. Hou een Park & Ride in gedachten.",
+    "chance": {
+      "line": "{percent}% kans op een plek",
+      "short": "{percent}% kans",
+      "confidence": {
+        "high": "grote zekerheid",
+        "medium": "redelijke zekerheid",
+        "low": "weinig zekerheid"
+      },
+      "basis": "Op basis van {count, plural, one {# vergelijkbare eerdere dag} other {# vergelijkbare eerdere dagen}}.",
+      "similar": "{count, plural, one {# daarvan was een dag zoals deze.} other {# daarvan waren dagen zoals deze.}}",
+      "liveOnly": "Enkel op basis van de live trend.",
+      "noSimilar": "Geen daarvan was zoals deze dag ({event}), dus dit is een ruwe schatting.",
+      "reason": {
+        "fewDays": "Nog maar weinig dagen gemeten.",
+        "variable": "Die dagen liepen verschillend.",
+        "noSimilarDays": "Geen van die dagen was een dag zoals deze."
+      },
+      "kinds": {
+        "christmasMarket": "kerstmarkt",
+        "shoppingSunday": "koopzondag",
+        "publicHoliday": "feestdag",
+        "schoolHoliday": "schoolvakantie",
+        "gentseFeesten": "Gentse Feesten",
+        "lightFestival": "Lichtfestival",
+        "sales": "solden"
+      }
+    },
+    "cityDay": {
+      "busier": {
+        "today": "Vandaag: {event}. Garages bij het centrum lopen sneller vol dan gewoonlijk.",
+        "other": "Die dag: {event}. Garages bij het centrum lopen sneller vol dan gewoonlijk."
+      },
+      "holiday": {
+        "today": "Vandaag een feestdag: vergeleken met eerdere zondagen.",
+        "other": "Die dag een feestdag: vergeleken met eerdere zondagen."
+      },
+      "busyNow": "De garages zijn {percent}% drukker dan gewoonlijk op dit uur: de kansen hieronder houden daar rekening mee.",
+      "quietNow": "De garages zijn {percent}% rustiger dan gewoonlijk op dit uur."
     }
   },
   "alternatives": {

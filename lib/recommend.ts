@@ -1,3 +1,4 @@
+import type { Chance } from "./chance";
 import type { DirectoryEntry } from "./directory";
 import type { Trend } from "./forecast";
 import { isStale } from "./freshness";
@@ -7,7 +8,7 @@ import type { Parking } from "./parkings.schema";
 // "Which garage should I take?" — the nearest one, unless there is a reason
 // not to rely on it. The reasons are spelled out so the advice can be
 // checked against the list below it.
-export type PassReason = "closed" | "noData" | "full" | "almostFull" | "fillingUp";
+export type PassReason = "closed" | "noData" | "full" | "almostFull" | "fillingUp" | "lowChance";
 
 export type Suggestion = {
   best: Parking;
@@ -23,7 +24,14 @@ export type Suggestion = {
   // The next garage after `best` that also has comfortable room: plan B
   // when the first one turns out to be full on arrival.
   runnerUp: { parking: Parking; km: number } | null;
+  // Set when no garage has a good chance: `best` is then merely the one with
+  // the best odds, and the advice should say so.
+  longShot?: boolean;
 };
+
+// Below this chance of a space (lib/chance.ts) a garage isn't worth driving
+// to while another one has better odds.
+export const MIN_CHANCE = 0.6;
 
 // Fewer free spaces than this is too close to "full" to send someone there:
 // the count lags a few minutes and others are heading for the same spaces.
@@ -50,13 +58,19 @@ export function minutesLeftUntilFull(trend: Trend | undefined, now: number): num
   return Math.max(1, Math.round(forecast.minutesUntilFull - elapsed));
 }
 
-function reasonToPass(p: Parking, trend: Trend | undefined, now: number): PassReason | null {
+function reasonToPass(
+  p: Parking,
+  trend: Trend | undefined,
+  now: number,
+  chance?: Chance | null,
+): PassReason | null {
   if (!p.isOpen) return "closed";
   if (!p.hasLiveData || isStale(p, now)) return "noData";
   if (p.bucket === "full" || p.freeSpaces === 0) return "full";
   if (p.freeSpaces < COMFORTABLE_SPACES) return "almostFull";
   const untilFull = minutesLeftUntilFull(trend, now);
   if (untilFull !== null && untilFull <= FULL_SOON_MINUTES) return "fillingUp";
+  if (chance && chance.probability < MIN_CHANCE) return "lowChance";
   return null;
 }
 
@@ -65,6 +79,8 @@ export function suggestGarage(
   origin: LatLng,
   trendsById: Record<string, Trend>,
   now: number,
+  // The chance of a space per garage (lib/chance.ts), when known.
+  chances: Record<string, Chance | null> = {},
 ): Suggestion | null {
   const byDistance = parkings
     .filter((p) => p.lat !== null && p.lng !== null)
@@ -73,8 +89,14 @@ export function suggestGarage(
 
   let passedOver: Suggestion["passedOver"] = null;
   let best: { parking: Parking; km: number } | null = null;
+  // Among the garages passed over only for their odds, the one with the best.
+  let longShot: { parking: Parking; km: number; probability: number } | null = null;
   for (const { parking, km } of byDistance) {
-    const reason = reasonToPass(parking, trendsById[parking.id], now);
+    const chance = chances[parking.id] ?? null;
+    const reason = reasonToPass(parking, trendsById[parking.id], now, chance);
+    if (reason === "lowChance" && chance && (!longShot || chance.probability > longShot.probability)) {
+      longShot = { parking, km, probability: chance.probability };
+    }
     if (reason === null) {
       if (best) {
         return { best: best.parking, bestKm: best.km, passedOver, runnerUp: { parking, km } };
@@ -94,7 +116,18 @@ export function suggestGarage(
           : null,
     };
   }
-  return best ? { best: best.parking, bestKm: best.km, passedOver, runnerUp: null } : null;
+  if (best) return { best: best.parking, bestKm: best.km, passedOver, runnerUp: null };
+  // Nothing with good odds: the best of the long shots beats no answer.
+  if (longShot) {
+    return {
+      best: longShot.parking,
+      bestKm: longShot.km,
+      passedOver: passedOver?.parking.id === longShot.parking.id ? null : passedOver,
+      runnerUp: null,
+      longShot: true,
+    };
+  }
+  return null;
 }
 
 // The Park & Ride closest to a point, among the live garages and the car
